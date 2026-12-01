@@ -328,13 +328,14 @@ struct PoolScoreboardButton: View {
             presenting.toggle()
         } label: {
             // The heart of the app, so it does not look like the other round buttons:
-            // filled in Billiards Collective teal, with its name under it.
+            // filled in Billiards Collective chalk, with its name under it.
             VStack(spacing: 1) {
                 Image(systemName: "123.rectangle.fill")
                     .font(.system(size: 17, weight: .semibold))
                     .frame(width: controlBarButtonSize, height: controlBarButtonSize)
                     .background(Circle().fill(Color(red: 0, green: 0.655, blue: 0.71)))
-                    .foregroundStyle(.white)
+                    // the brand's rule: what sits on chalk is black, never white
+                    .foregroundStyle(Color(red: 0.043, green: 0.043, blue: 0.047))
                 Text("Score")
                     .font(.system(size: 9, weight: .semibold))
                     .foregroundStyle(.white)

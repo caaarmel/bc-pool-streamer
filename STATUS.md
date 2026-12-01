@@ -26,6 +26,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 5. A full test stream before the ACS playoffs (Dec 5-6).
 
 ## Waiting on Carmel
+- The app icon: the Billiards Collective design system has its own app icons (`bc-app-icon`) and says nothing is added to the cube and no other colours are used. The current icon is the mark with a red dot added by Claude, which breaks both. Swap to the brand's own icon?
 - Placing the portrait scoreboard (2026-12-01): a Scoreboard button sits beside the gear on the camera screen and opens a small panel (up or down, side, size) that moves the scoreboard while you watch. The same choices are in Settings → Scoreboard. caaarmel/bc-bracket#34 is live; #35 (moving with no reload) is not merged, and until it is each change reloads the scoreboard. Not yet seen on the iPad.
 - The camera screen has three places to go (the icons, the gear, the red Setup button) and that is confusing (Carmel, 2026-12-01). Proposed, not built: icons for what you touch during a stream, the gear for what you set once, and the red button only ever for going live.
 - Portrait works on the iPad (Carmel's screenshot, 2026-12-01): the Portrait button gives a real vertical stream and the bracket's tall scoreboard (caaarmel/bc-bracket#32, merged and live) lines up over the camera. It can't be switched while live or recording. The thin white line with an arrow across the screen is Moblin's chat divider. It was hidden, then put back because Carmel uses it to line up the shot. The tall scoreboard was in the way of the table (Carmel); a smaller one near the top is in caaarmel/bc-bracket#33, not merged. Still open: tall layouts for the other scoreboards (CenTex, UPL, Quick Courier; Rack Em App's is theirs).
@@ -37,7 +38,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 ## Decisions
 - 2026-12-01: Bring back Bitrate, Instant replay, Snapshot and Grid (Carmel). Which page each sits on is Claude's call.
 - 2026-12-01: The Scoreboard button is the heart of the app and its icon was not obvious (Carmel). It is now filled in teal with "Score" under it (Claude's call on the look).
-- 2026-12-01: Carmel asked whether ready-made scenes like Back, Front and PiP make sense for players who aren't technical. Claude's view: yes, three with plain names and no scene editing. Not built, not decided.
+- 2026-12-01: Carmel asked whether ready-made scenes like Back, Front and PiP make sense for players who aren't technical. Claude's view: yes, three with plain names and no scene editing. The names are short: Table, Me, Both (Carmel). Not built.
 - 2026-12-01: Reload browser widgets belongs on the first page of buttons (Carmel).
 - 2026-12-01: Placement buried in Settings is not usable, least of all in portrait; it belongs on the camera screen (Carmel).
 - 2026-12-01: Top middle is not a standard place for the scoreboard, and the right place depends on where the table is in the shot, so the streamer must be able to move it (Carmel). Three pickers with fixed choices, starting at top left, are Claude's call.
