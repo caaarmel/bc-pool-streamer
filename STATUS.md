@@ -38,6 +38,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
 
 ## Decisions
+- 2026-12-01: Links can be shared to the app from the iOS share sheet and turned into a scoreboard (Carmel). Built: a share extension ("Pool Streamer" in the share sheet) hands the link to the app, which opens the Score screen on it. With a free Apple account the app and its extension can't share storage, so the extension opens the app through an unofficial route and falls back to copying the link. A public release should use shared storage instead (Claude's call). Not yet tried from the share sheet on the iPad.
 - 2026-12-01: CueScore is live as a second scorekeeper (caaarmel/bc-broadcast#43, merged). A cuescore.com tournament link pasted into the app is recognised; checked from the Mac on the live address with the finished San Antonio Women's Open. Only tournaments listed for following work, and a series' own page (probilliardseries.com) is not readable. Matches in sets show sets, with the set's racks when the scorer enters them. Not yet seen on a live CueScore event.
 - 2026-12-01: The way in for a player is the event being shared with them, not a match link: at events scored on CueScore (the Pro Billiard Series, for one) there are tablets at the tables and no link per match. The app should recognise whose event it is from the link and go from there (Carmel). Built for our bracket, DigitalPool and Rack Em App: one "Were you sent a link?" box at the top of the Score screen, then "Which one is you?". CueScore joins when its source is live in `bc-broadcast`.
 - 2026-12-01: Add a second scorekeeper beside DigitalPool, in the same formats (Carmel). Her example, the Pro Billiard Series, is scored on CueScore (cuescore.com), which has a public data address. It is being added as a source in `bc-broadcast` by the session that built the follow page; this app then needs little more than a new label, since it already talks to the follow page and not to DigitalPool itself.
@@ -74,6 +75,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - 2026-12-01: The app's bundle name is `com.billiardscollective.poolstreamer`, from `bc-mobile-streamer/docs/mac-setup.md`.
 
 ## Gotchas
+- The share extension is a new target in the project file (`PoolStreamerShare`, folder `Pool Streamer Share`), added by hand next to Moblin's own. When bringing in Moblin's updates, expect the project file to need a careful merge.
 - **The 7-day limit.** With a free Apple ID the app stops opening 7 days after an install and has to be installed again from the Mac. Last install: 2026-12-01, so it stops on 2026-12-08.
 - `Config/User.xcconfig` holds the Team ID and is kept out of git. The build fails without it; make it from `User.template.xcconfig`.
 - Xcode needs Apple's Metal Toolchain, a separate download: `xcodebuild -downloadComponent MetalToolchain`.

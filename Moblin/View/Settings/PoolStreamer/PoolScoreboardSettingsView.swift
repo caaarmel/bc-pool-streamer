@@ -333,10 +333,30 @@ struct PoolScoreboardPlacementView: View {
     }
 }
 
+// A link shared to the app from the share sheet (poolstreamer://share?link=...).
+// Held only until the Score screen has taken it.
+@MainActor
+final class PoolSharedLink: ObservableObject {
+    static let shared = PoolSharedLink()
+    @Published var link: String?
+
+    func take(from urls: [URL]) -> Bool {
+        for url in urls where url.scheme == "poolstreamer" {
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            if url.host == "share", let value = items.first(where: { $0.name == "link" })?.value, !value.isEmpty {
+                link = value
+            }
+            return true
+        }
+        return false
+    }
+}
+
 // The button beside the gear on the camera screen.
 struct PoolScoreboardButton: View {
     let model: Model
     @State private var presenting = false
+    @ObservedObject private var sharedLink = PoolSharedLink.shared
 
     var body: some View {
         Button {
@@ -373,6 +393,17 @@ struct PoolScoreboardButton: View {
             .frame(minWidth: 380, idealWidth: 420, minHeight: 480, idealHeight: 640)
             .presentationDetents([.medium, .large])
         }
+        // a link arrived from the share sheet: open the Score screen on it
+        .onChange(of: sharedLink.link) { link in
+            if link != nil {
+                presenting = true
+            }
+        }
+        .onAppear {
+            if sharedLink.link != nil {
+                presenting = true
+            }
+        }
     }
 }
 
@@ -397,6 +428,15 @@ struct PoolScoreboardSettingsView: View {
 
     // One box for whatever link the player was given. It works out whose event it
     // is (our bracket, DigitalPool, Rack Em App) and sets the rest of the screen up.
+    private func takeSharedLink() {
+        guard let link = PoolSharedLink.shared.link else {
+            return
+        }
+        PoolSharedLink.shared.link = nil
+        shared = link
+        readShared()
+    }
+
     private func readShared() {
         let text = shared.trim()
         shared = ""
@@ -684,6 +724,12 @@ struct PoolScoreboardSettingsView: View {
         .navigationTitle("Scoreboard")
         .onAppear {
             onStreamUrl = model.poolScoreboardUrl()
+            takeSharedLink()
+        }
+        .onReceive(PoolSharedLink.shared.$link) { link in
+            if link != nil {
+                takeSharedLink()
+            }
         }
     }
 }

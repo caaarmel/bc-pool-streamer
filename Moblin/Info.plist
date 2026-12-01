@@ -27,6 +27,7 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>moblin</string>
+				<string>poolstreamer</string>
 			</array>
 		</dict>
 	</array>
