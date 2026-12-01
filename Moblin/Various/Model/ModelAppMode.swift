@@ -7,9 +7,9 @@ private let poolStreamerQuickButtonPages: [SettingsQuickButtonType: Int] = [
     .mute: 1,
     .lockScreen: 1,
     .portrait: 1,
+    .reloadBrowserWidgets: 1,
     .mic: 2,
     .record: 2,
-    .reloadBrowserWidgets: 2,
     .djiDevices: 2,
     .goPro: 2,
 ]
