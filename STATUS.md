@@ -12,7 +12,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - The whole app built on the free account, watch parts included. Nothing was left out.
 
 ## In progress
-- On branch `claude/name-and-icon` (2026-12-01), not pushed yet because the Mac has no GitHub sign-in:
+- On branch `claude/name-and-icon` (2026-12-01), in a pull request:
   - Our name ("Pool Streamer", a working name) and an icon made from the Billiards Collective mark with a red live dot.
   - The extras hidden. Settings shows only Streams, Scenes, Camera, DJI devices, GoPro and Recordings. The quick buttons are down to Mute, Lock screen and Portrait on the first page, with Mic, Record, Reload browser widgets, DJI devices and GoPro on the second. The Moblin store button is gone from the main screen.
   - A **Scoreboard** screen at the top of Settings: pick the Billiards Collective bracket (it lists the events that are on, from tournaments.billiardscollective.com; you tap one, then tap a team to follow, or a table, or the event's stream tables), CenTex, UPL, Quick Courier (Trinity), a Rack Em App table, or paste any other link, then "Put it on the stream". It keeps one web page overlay at 1920x1080 and adds it to every scene, so nobody opens Scenes or Widgets.
@@ -27,10 +27,9 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 
 ## Waiting on Carmel
 - The app's real name.
-- Sign in to GitHub on the Mac so the branch can be pushed and a pull request opened.
 - A look at the cut-down app: what is still too much, what is missing.
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
-- Following a team or a table needs the matching change in `bc-bracket` (branch `claude/overlay-follow-team-or-table`, tests passing) to be merged and live. Until then the app's choice is ignored by the live bracket and the scoreboard shows the stream tables' match. That merge deploys to the live bracket days before its first real event: Carmel's call.
+- Following a team or a table needs two `bc-bracket` pull requests merged and live: caaarmel/bc-bracket#30 (the `?tables=` link, from another session) and then caaarmel/bc-bracket#31 (the `?team=` link). Until then the live bracket ignores the choice and shows the stream tables' match. Each merge deploys to the live bracket days before its first real event: Carmel's call.
 
 ## Decisions
 - 2026-12-01: On a bracket the streamer follows a team or a player first, the stronger reason to use the app; a local streamer who stays put follows a table. Both are offered, teams listed first (Carmel).

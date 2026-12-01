@@ -70,7 +70,11 @@ private func loadPoolBracketDetails(slug: String) async -> PoolBracketDetails? {
         return nil
     }
     return PoolBracketDetails(teams: details.teams.filter { isValidPoolBracketSlug($0.id) },
-                              tables: details.tables.filter { isValidPoolBracketSlug($0.id) })
+                              tables: details.tables.filter { isValidPoolBracketTableLabel($0.label) })
+}
+
+private func isValidPoolBracketTableLabel(_ label: String) -> Bool {
+    !label.isEmpty && label.count <= 12 && !label.contains(",") && !label.contains(":")
 }
 
 // The events that are on, from the bracket's own public list.
@@ -104,12 +108,22 @@ func makePoolScoreboardUrl(source: PoolScoreboardSource,
         guard isValidPoolBracketSlug(bracketSlug) else {
             return nil
         }
-        // bracketFollow is "" for the stream tables, "team:<id>" or "table:<id>".
+        // bracketFollow is "" for the stream tables, "team:<team id>" or
+        // "tables:<table label>", matching the bracket's ?team= and ?tables= links.
         let parts = bracketFollow.split(separator: ":", maxSplits: 1).map(String.init)
-        guard parts.count == 2, ["team", "table"].contains(parts[0]), isValidPoolBracketSlug(parts[1]) else {
-            return "\(poolBracketBaseUrl)/\(bracketSlug)/overlay"
+        let base = "\(poolBracketBaseUrl)/\(bracketSlug)/overlay"
+        guard parts.count == 2 else {
+            return base
         }
-        return "\(poolBracketBaseUrl)/\(bracketSlug)/overlay?\(parts[0])=\(parts[1])"
+        if parts[0] == "team", isValidPoolBracketSlug(parts[1]) {
+            return "\(base)?team=\(parts[1])"
+        }
+        if parts[0] == "tables", isValidPoolBracketTableLabel(parts[1]),
+           let label = parts[1].addingPercentEncoding(withAllowedCharacters: .alphanumerics)
+        {
+            return "\(base)?tables=\(label)"
+        }
+        return base
     case .centex:
         return table == 1
             ? "https://overlay.centexpooltour.com/"
@@ -333,7 +347,7 @@ struct PoolScoreboardSettingsView: View {
                     Section {
                         followRow(title: String("The event's stream tables"), value: "")
                         ForEach(bracketDetails.tables) { table in
-                            followRow(title: String("Table \(table.label)"), value: "table:\(table.id)")
+                            followRow(title: String("Table \(table.label)"), value: "tables:\(table.label)")
                         }
                     } header: {
                         Text("Or follow a table")
