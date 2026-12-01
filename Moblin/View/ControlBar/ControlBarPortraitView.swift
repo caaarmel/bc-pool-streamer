@@ -124,21 +124,27 @@ struct ControlBarPortraitPageView: View {
 private struct IconAndSettingsView: View {
     let model: Model
     @ObservedObject var store: Store
+    @ObservedObject var database: Database
 
     var body: some View {
         HStack(spacing: 0) {
-            Button {
-                model.toggleShowingPanel(type: nil, panel: .store)
-            } label: {
-                Image("\(store.iconImage)NoBackground")
-                    .interpolation(.high)
-                    .resizable()
-                    .scaledToFit()
-                    .padding(.bottom, 4)
-                    .offset(x: 2)
-                    .frame(width: controlBarButtonSize, height: controlBarButtonSize)
+            if database.showAllSettings {
+                Button {
+                    model.toggleShowingPanel(type: nil, panel: .store)
+                } label: {
+                    Image("\(store.iconImage)NoBackground")
+                        .interpolation(.high)
+                        .resizable()
+                        .scaledToFit()
+                        .padding(.bottom, 4)
+                        .offset(x: 2)
+                        .frame(width: controlBarButtonSize, height: controlBarButtonSize)
+                }
+                .buttonStyle(.plain)
+            } else {
+                PoolScoreboardButton(model: model)
+                    .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
             Button {
                 model.toggleShowingPanel(type: nil, panel: .settings)
             } label: {
@@ -182,7 +188,7 @@ private struct MainPageView: View {
                 .padding(.top, 3)
                 .padding(.trailing, 5)
                 .padding(.leading, 0)
-                IconAndSettingsView(model: model, store: model.store)
+                IconAndSettingsView(model: model, store: model.store, database: model.database)
                 StreamButton(show: model.show)
                     .padding(.top, 10)
                     .padding(.horizontal, 5)

@@ -79,6 +79,8 @@ private struct SettingsContentView: View {
     @ObservedObject var database: Database
 
     var body: some View {
+        // Pool Streamer: the scoreboard has its own button on the camera screen (Score),
+        // so it is not repeated here.
         Section {
             NavigationLink {
                 StreamsSettingsView(createStreamWizard: model.createStreamWizard, database: database)
@@ -90,18 +92,20 @@ private struct SettingsContentView: View {
             } label: {
                 Label("Scenes", systemImage: "photo.on.rectangle")
             }
-            NavigationLink {
-                ChatSettingsView(model: model,
-                                 database: database,
-                                 chat: database.chat,
-                                 stream: model.stream)
-            } label: {
-                Label("Chat", systemImage: "message")
-            }
-            NavigationLink {
-                DisplaySettingsView(database: database)
-            } label: {
-                Label("Display", systemImage: "rectangle.inset.topright.fill")
+            if database.showAllSettings {
+                NavigationLink {
+                    ChatSettingsView(model: model,
+                                     database: database,
+                                     chat: database.chat,
+                                     stream: model.stream)
+                } label: {
+                    Label("Chat", systemImage: "message")
+                }
+                NavigationLink {
+                    DisplaySettingsView(database: database)
+                } label: {
+                    Label("Display", systemImage: "rectangle.inset.topright.fill")
+                }
             }
             NavigationLink {
                 CameraSettingsView(database: database, stream: model.stream, color: database.color)
@@ -124,25 +128,29 @@ private struct SettingsContentView: View {
                     Label("Macros", systemImage: "increase.indent")
                 }
             }
-            NavigationLink {
-                LocationSettingsView(
-                    database: database,
-                    location: database.location,
-                    locationManager: model.locationManager,
-                    stream: $model.stream
-                )
-            } label: {
-                Label("Location", systemImage: "location")
+            if database.showAllSettings {
+                NavigationLink {
+                    LocationSettingsView(
+                        database: database,
+                        location: database.location,
+                        locationManager: model.locationManager,
+                        stream: $model.stream
+                    )
+                } label: {
+                    Label("Location", systemImage: "location")
+                }
             }
         }
-        Section {
-            NavigationLink {
-                StoreSettingsView(model: model, store: model.store)
-            } label: {
-                Label {
-                    Text("Store (support us) ❤️")
-                } icon: {
-                    Image(systemName: "cart")
+        if database.showAllSettings {
+            Section {
+                NavigationLink {
+                    StoreSettingsView(model: model, store: model.store)
+                } label: {
+                    Label {
+                        Text("Store (support us) ❤️")
+                    } icon: {
+                        Image(systemName: "cart")
+                    }
                 }
             }
         }
@@ -233,16 +241,6 @@ private struct SettingsContentView: View {
             }
             Section {
                 NavigationLink {
-                    DjiDevicesSettingsView(model: model, djiDevices: database.djiDevices)
-                } label: {
-                    Label("DJI devices", systemImage: "appletvremote.gen1")
-                }
-                NavigationLink {
-                    GoProSettingsView()
-                } label: {
-                    Label("GoPro", systemImage: "appletvremote.gen1")
-                }
-                NavigationLink {
                     CatPrintersSettingsView(model: model, catPrinters: database.catPrinters)
                 } label: {
                     Label("Cat printers", systemImage: "pawprint")
@@ -263,6 +261,18 @@ private struct SettingsContentView: View {
                 } label: {
                     Label("Black Shark coolers", systemImage: "fan")
                 }
+            }
+        }
+        Section {
+            NavigationLink {
+                DjiDevicesSettingsView(model: model, djiDevices: database.djiDevices)
+            } label: {
+                Label("DJI devices", systemImage: "appletvremote.gen1")
+            }
+            NavigationLink {
+                GoProSettingsView()
+            } label: {
+                Label("GoPro", systemImage: "appletvremote.gen1")
             }
         }
         Section {
@@ -289,10 +299,12 @@ private struct SettingsContentView: View {
             }
         }
         Section {
-            NavigationLink {
-                HelpAndSupportSettingsView()
-            } label: {
-                Label("Help and support", systemImage: "questionmark.circle")
+            if database.showAllSettings {
+                NavigationLink {
+                    HelpAndSupportSettingsView()
+                } label: {
+                    Label("Help and support", systemImage: "questionmark.circle")
+                }
             }
             if database.showAllSettings {
                 NavigationLink {
@@ -326,12 +338,17 @@ private struct SettingsContentView: View {
                 AppModeView(database: database)
             }
             Toggle("Show all settings", isOn: $database.showAllSettings)
+                .onChange(of: database.showAllSettings) { _ in
+                    model.updateQuickButtonPairs()
+                }
         }
-        Section {
-            SettingsSaveView(model: model)
-        }
-        Section {
-            SettingsResetView(model: model)
+        if database.showAllSettings {
+            Section {
+                SettingsSaveView(model: model)
+            }
+            Section {
+                SettingsResetView(model: model)
+            }
         }
     }
 }

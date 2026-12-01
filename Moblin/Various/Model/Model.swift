@@ -1114,7 +1114,14 @@ final class Model: NSObject, ObservableObject {
     }
 
     private func enabledQuickButtons(page: Int) -> [SettingsQuickButton] {
-        database.quickButtons.filter { button in
+        // Pool Streamer: the few buttons left sit on its own two pages.
+        if isPoolStreamerSimple() {
+            return database.quickButtons.filter { button in
+                button.enabled && poolStreamerQuickButtonPage(type: button.type) == page
+                    && isQuickButtonAllowed(type: button.type)
+            }
+        }
+        return database.quickButtons.filter { button in
             button.enabled && button.page == page && isQuickButtonAllowed(type: button.type)
         }
     }
@@ -1302,6 +1309,9 @@ final class Model: NSObject, ObservableObject {
         bonding.statisticsFormatter.setNetworkInterfaceNames(database.networkInterfaceNames)
         reloadTeslaVehicle()
         updateQuickButtonPairs()
+        if isPoolStreamerSimple() {
+            setQuickButton(type: .portrait, isOn: stream.portrait)
+        }
         setQuickButton(type: .blurFaces, isOn: database.face.blurFaces)
         setQuickButton(type: .blurText, isOn: database.face.blurText)
         setQuickButton(type: .privacy, isOn: database.face.blurBackground)
