@@ -26,11 +26,14 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 5. A full test stream before the ACS playoffs (Dec 5-6).
 
 ## Waiting on Carmel
+- Portrait: the scoreboard does not line up with the camera (Carmel, on the iPad, 2026-12-01). Not fixed. The Portrait button only turns the screen; the stream stays wide unless the stream's own Portrait setting is on, and every scoreboard is drawn for a wide picture. A screenshot of what the iPad shows would say which of the two it is. Landscape works.
+- The Scoreboard screen still lists Carmel's own sources by name (CenTex, UPL, Quick Courier). For a players' app it should be organised by where the match lives (a Billiards Collective bracket, DigitalPool, Rack Em App, any link). Which of her own stay on the list is her call.
 - The app's real name.
 - A look at the cut-down app: what is still too much, what is missing.
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
 
 ## Decisions
+- 2026-12-01: This is an app for players to use, not one tailored to Carmel and her own events. CenTex can stay because those are her tournaments. DigitalPool belongs on the Scoreboard screen as a source: an easy way to read the tournament from its link, with the same follow-a-table and follow-a-player choices as the Billiards Collective bracket (Carmel). Not built; it needs a follow link and a public list in `bc-broadcast` first.
 - 2026-12-01: CenTex should work the same way as the bracket: follow a table or follow a player (Carmel). Not built. It is work in `bc-broadcast` first (a follow link on the overlay and a public list of tables and players), then a small change here.
 - 2026-12-01: The two bracket pull requests the app depends on (caaarmel/bc-bracket#30 for tables, #31 for teams) were merged and are live (Carmel). On the practice event the team and table links answer with the right match; not yet seen over the camera.
 - 2026-12-01: On a bracket the streamer follows a team or a player first, the stronger reason to use the app; a local streamer who stays put follows a table. Both are offered, teams listed first (Carmel).
