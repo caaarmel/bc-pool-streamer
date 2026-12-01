@@ -29,9 +29,9 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - The app's real name.
 - A look at the cut-down app: what is still too much, what is missing.
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
-- Following a team or a table needs two `bc-bracket` pull requests merged and live: caaarmel/bc-bracket#30 (the `?tables=` link, from another session) and then caaarmel/bc-bracket#31 (the `?team=` link). Until then the live bracket ignores the choice and shows the stream tables' match. Each merge deploys to the live bracket days before its first real event: Carmel's call.
 
 ## Decisions
+- 2026-12-01: The two bracket pull requests the app depends on (caaarmel/bc-bracket#30 for tables, #31 for teams) were merged and are live (Carmel). On the practice event the team and table links answer with the right match; not yet seen over the camera.
 - 2026-12-01: On a bracket the streamer follows a team or a player first, the stronger reason to use the app; a local streamer who stays put follows a table. Both are offered, teams listed first (Carmel).
 - 2026-12-01: The Billiards Collective bracket gets the easiest path on the Scoreboard screen, and Quick Courier follows the same way later (Carmel). The app reads the bracket's public event list; nothing was changed in `bc-bracket` (Claude's call).
 - 2026-12-01: Putting an overlay on has to be as simple as it can be, for our own overlays: CenTex, the Billiards Collective bracket, Quick Courier and UPL (Carmel).
