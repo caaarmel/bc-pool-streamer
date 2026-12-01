@@ -141,6 +141,9 @@ private struct IconAndSettingsView: View {
                         .frame(width: controlBarButtonSize, height: controlBarButtonSize)
                 }
                 .buttonStyle(.plain)
+            } else {
+                PoolScoreboardButton(model: model)
+                    .buttonStyle(.plain)
             }
             Button {
                 model.toggleShowingPanel(type: nil, panel: .settings)

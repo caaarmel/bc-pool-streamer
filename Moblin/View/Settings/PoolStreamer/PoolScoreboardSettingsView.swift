@@ -230,6 +230,121 @@ private enum PoolBracketEventsState {
     case failed
 }
 
+// Where the scoreboard sits on a portrait stream. Fixed choices, so they can go
+// straight into a link and a script.
+struct PoolScoreboardPlacement: Equatable {
+    static let ats = ["top", "upper", "middle", "lower", "bottom"]
+    static let sides = ["left", "center", "right"]
+    static let sizes = ["s", "m", "l"]
+    var at: String
+    var side: String
+    var size: String
+
+    func isValid() -> Bool {
+        Self.ats.contains(at) && Self.sides.contains(side) && Self.sizes.contains(size)
+    }
+}
+
+extension Model {
+    // Move the scoreboard now, while the streamer watches, and remember the spot in its link.
+    func setPoolScoreboardPlacement(_ placement: PoolScoreboardPlacement) {
+        guard placement.isValid(),
+              let widget = poolScoreboardWidget(),
+              var components = URLComponents(string: widget.browser.url),
+              components.host == URL(string: poolBracketBaseUrl)?.host
+        else {
+            return
+        }
+        var items = (components.queryItems ?? []).filter { !["at", "side", "size"].contains($0.name) }
+        items.append(URLQueryItem(name: "at", value: placement.at))
+        items.append(URLQueryItem(name: "side", value: placement.side))
+        items.append(URLQueryItem(name: "size", value: placement.size))
+        components.queryItems = items
+        guard let url = components.string else {
+            return
+        }
+        widget.browser.url = url
+        let link = url.replacingOccurrences(of: "\\", with: "%5C").replacingOccurrences(of: "'", with: "%27")
+        let script = """
+        if (window.bcPlace) { window.bcPlace('\(placement.at)', '\(placement.side)', '\(placement.size)'); } \
+        else { location.replace('\(link)'); }
+        """
+        browserEffects[widget.id]?.webView.evaluateJavaScript(script)
+    }
+}
+
+// The three placement choices, used on the camera screen and in Settings.
+struct PoolScoreboardPlacementView: View {
+    let model: Model
+    @AppStorage("poolScoreboardPortraitAt") private var portraitAt: String = "top"
+    @AppStorage("poolScoreboardPortraitSide") private var portraitSide: String = "left"
+    @AppStorage("poolScoreboardPortraitSize") private var portraitSize: String = "m"
+
+    private func apply() {
+        model.setPoolScoreboardPlacement(.init(at: portraitAt, side: portraitSide, size: portraitSize))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Move the scoreboard")
+                .font(.headline)
+            Picker("Up or down", selection: $portraitAt) {
+                Text("Top").tag("top")
+                Text("Upper").tag("upper")
+                Text("Middle").tag("middle")
+                Text("Lower").tag("lower")
+                Text("Bottom").tag("bottom")
+            }
+            .pickerStyle(.segmented)
+            Picker("Side", selection: $portraitSide) {
+                Text("Left").tag("left")
+                Text("Middle").tag("center")
+                Text("Right").tag("right")
+            }
+            .pickerStyle(.segmented)
+            Picker("Size", selection: $portraitSize) {
+                Text("Small").tag("s")
+                Text("Medium").tag("m")
+                Text("Large").tag("l")
+            }
+            .pickerStyle(.segmented)
+            Text("For a portrait stream with a Billiards Collective bracket scoreboard.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .onChange(of: portraitAt) { _ in apply() }
+        .onChange(of: portraitSide) { _ in apply() }
+        .onChange(of: portraitSize) { _ in apply() }
+    }
+}
+
+// The button beside the gear on the camera screen.
+struct PoolScoreboardButton: View {
+    let model: Model
+    @State private var presenting = false
+
+    var body: some View {
+        Button {
+            presenting.toggle()
+        } label: {
+            Image(systemName: "rectangle.inset.topleft.filled")
+                .frame(width: controlBarButtonSize, height: controlBarButtonSize)
+                .overlay(
+                    Circle()
+                        .stroke(.secondary)
+                )
+                .foregroundStyle(.white)
+                .contentShape(Circle())
+        }
+        .popover(isPresented: $presenting) {
+            PoolScoreboardPlacementView(model: model)
+                .padding()
+                .frame(width: 340)
+                .presentationCompactAdaptation(.popover)
+        }
+    }
+}
+
 struct PoolScoreboardSettingsView: View {
     let model: Model
     @AppStorage("poolScoreboardSource") private var source: PoolScoreboardSource = .none
@@ -386,27 +501,9 @@ struct PoolScoreboardSettingsView: View {
                         Text("For a camera that stays on one table. The scoreboard shows whichever match is played there.")
                     }
                     Section {
-                        Picker("Up or down", selection: $portraitAt) {
-                            Text("Top").tag("top")
-                            Text("Upper").tag("upper")
-                            Text("Middle").tag("middle")
-                            Text("Lower").tag("lower")
-                            Text("Bottom").tag("bottom")
-                        }
-                        Picker("Side", selection: $portraitSide) {
-                            Text("Left").tag("left")
-                            Text("Middle").tag("center")
-                            Text("Right").tag("right")
-                        }
-                        Picker("Size", selection: $portraitSize) {
-                            Text("Small").tag("s")
-                            Text("Medium").tag("m")
-                            Text("Large").tag("l")
-                        }
-                    } header: {
-                        Text("Where it sits in portrait")
+                        PoolScoreboardPlacementView(model: model)
                     } footer: {
-                        Text("Move it off the table. Tap \"Put it on the stream\" again after changing these.")
+                        Text("It moves as you choose. The same choices are on the camera screen, beside the gear.")
                     }
                 }
             case .centex, .upl:
