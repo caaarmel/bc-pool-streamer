@@ -26,13 +26,17 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 5. A full test stream before the ACS playoffs (Dec 5-6).
 
 ## Waiting on Carmel
-- Portrait works on the iPad (Carmel's screenshot, 2026-12-01): the Portrait button gives a real vertical stream and the bracket's tall scoreboard (caaarmel/bc-bracket#32, merged and live) lines up over the camera. It can't be switched while live or recording. The thin white line with an arrow across the screen was Moblin's chat divider; it is hidden now. The tall scoreboard was in the way of the table (Carmel); a smaller one near the top is in caaarmel/bc-bracket#33, not merged. Still open: tall layouts for the other scoreboards (CenTex, UPL, Quick Courier; Rack Em App's is theirs).
+- Portrait works on the iPad (Carmel's screenshot, 2026-12-01): the Portrait button gives a real vertical stream and the bracket's tall scoreboard (caaarmel/bc-bracket#32, merged and live) lines up over the camera. It can't be switched while live or recording. The thin white line with an arrow across the screen is Moblin's chat divider. It was hidden, then put back because Carmel uses it to line up the shot. The tall scoreboard was in the way of the table (Carmel); a smaller one near the top is in caaarmel/bc-bracket#33, not merged. Still open: tall layouts for the other scoreboards (CenTex, UPL, Quick Courier; Rack Em App's is theirs).
 - The Scoreboard screen still lists Carmel's own sources by name (CenTex, UPL, Quick Courier). For a players' app it should be organised by where the match lives (a Billiards Collective bracket, DigitalPool, Rack Em App, any link). Which of her own stay on the list is her call.
 - The app's real name.
 - A look at the cut-down app: what is still too much, what is missing.
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
 
 ## Decisions
+- 2026-12-01: Keep the white line on the camera screen; it helps line up the shot (Carmel).
+- 2026-12-01: Portrait has less room, so the streamer should be able to adjust how the scoreboard looks (Carmel). Proposed, not built: a few fixed choices (size, top or bottom, how much detail), not a free editor (Claude).
+- 2026-12-01: The aim is to draw every scoreboard in our own design from the original score data, as was done for CenTex and UPL from DigitalPool (Carmel). Proposed, not built: one scoreboard page with sources feeding it and looks on top (Claude).
+- 2026-12-01: Sharing or pasting a match link, like the one DigitalPool texts a player, should be enough: the app offers to follow that match, a player in it, or the tournament and then a player or table (Carmel). A practice tournament exists in DigitalPool to try it on. Not built; it needs the exact form of that link.
 - 2026-12-01: DoggedIt Live Streaming was free. Carmel's read is that it stalled because its developer had no incentive to keep it going, not because streamers wouldn't use it (Carmel). So the open question for this app is what pays for its upkeep, not whether to charge for the download.
 - 2026-12-01: The app needs a real portrait mode for people's phones (Carmel).
 - 2026-12-01: This is an app for players to use, not one tailored to Carmel and her own events. CenTex can stay because those are her tournaments. DigitalPool belongs on the Scoreboard screen as a source: an easy way to read the tournament from its link, with the same follow-a-table and follow-a-player choices as the Billiards Collective bracket (Carmel). Not built; it needs a follow link and a public list in `bc-broadcast` first.
