@@ -8,15 +8,58 @@ private let poolScoreboardWidgetName = "Pool Streamer scoreboard"
 
 enum PoolScoreboardSource: String, CaseIterable {
     case none = "No scoreboard"
+    case bcBracket = "Billiards Collective bracket"
     case centex = "CenTex Pool Tour"
     case upl = "UPL San Antonio"
     case trinity = "Quick Courier (Trinity)"
     case rackEm = "Rack Em App table"
-    case link = "Billiards Collective bracket or any link"
+    case link = "Any other link"
+}
+
+private let poolBracketBaseUrl = "https://tournaments.billiardscollective.com"
+
+struct PoolBracketEvent: Codable, Identifiable {
+    let slug: String
+    let name: String
+    let date: String?
+    let venue: String?
+
+    var id: String {
+        slug
+    }
+
+    func details() -> String {
+        [date, venue].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+}
+
+private struct PoolBracketEvents: Codable {
+    let events: [PoolBracketEvent]
+}
+
+private func isValidPoolBracketSlug(_ slug: String) -> Bool {
+    !slug.isEmpty && slug.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-" || $0 == "_") }
+}
+
+// The events that are on, from the bracket's own public list.
+private func loadPoolBracketEvents() async -> [PoolBracketEvent]? {
+    guard let url = URL(string: "\(poolBracketBaseUrl)/api/events") else {
+        return nil
+    }
+    var request = URLRequest(url: url)
+    request.timeoutInterval = 10
+    guard let (data, response) = try? await URLSession.shared.data(for: request),
+          (response as? HTTPURLResponse)?.statusCode == 200,
+          let list = try? JSONDecoder().decode(PoolBracketEvents.self, from: data)
+    else {
+        return nil
+    }
+    return list.events.filter { isValidPoolBracketSlug($0.slug) }
 }
 
 func makePoolScoreboardUrl(source: PoolScoreboardSource,
                            table: Int,
+                           bracketSlug: String,
                            trinityTable: String,
                            rackEmCode: String,
                            link: String) -> String?
@@ -24,6 +67,11 @@ func makePoolScoreboardUrl(source: PoolScoreboardSource,
     switch source {
     case .none:
         return ""
+    case .bcBracket:
+        guard isValidPoolBracketSlug(bracketSlug) else {
+            return nil
+        }
+        return "\(poolBracketBaseUrl)/\(bracketSlug)/overlay"
     case .centex:
         return table == 1
             ? "https://overlay.centexpooltour.com/"
@@ -97,18 +145,40 @@ extension Model {
     }
 }
 
+private enum PoolBracketEventsState {
+    case loading
+    case loaded
+    case failed
+}
+
 struct PoolScoreboardSettingsView: View {
     let model: Model
     @AppStorage("poolScoreboardSource") private var source: PoolScoreboardSource = .none
     @AppStorage("poolScoreboardTable") private var table: Int = 1
+    @AppStorage("poolScoreboardBracketSlug") private var bracketSlug: String = ""
     @AppStorage("poolScoreboardTrinityTable") private var trinityTable: String = ""
     @AppStorage("poolScoreboardRackEmCode") private var rackEmCode: String = ""
     @AppStorage("poolScoreboardLink") private var link: String = ""
     @State private var onStreamUrl: String = ""
+    @State private var bracketEvents: [PoolBracketEvent] = []
+    @State private var bracketEventsState: PoolBracketEventsState = .loading
+
+    private func loadBracketEvents() {
+        bracketEventsState = .loading
+        Task { @MainActor in
+            if let events = await loadPoolBracketEvents() {
+                bracketEvents = events
+                bracketEventsState = .loaded
+            } else {
+                bracketEventsState = .failed
+            }
+        }
+    }
 
     private func url() -> String? {
         makePoolScoreboardUrl(source: source,
                               table: table,
+                              bracketSlug: bracketSlug,
                               trinityTable: trinityTable,
                               rackEmCode: rackEmCode,
                               link: link)
@@ -130,6 +200,52 @@ struct PoolScoreboardSettingsView: View {
             switch source {
             case .none:
                 EmptyView()
+            case .bcBracket:
+                Section {
+                    switch bracketEventsState {
+                    case .loading:
+                        HCenter {
+                            ProgressView()
+                        }
+                    case .failed:
+                        Text("Couldn't get the events. Check the internet connection.")
+                        Button("Try again") {
+                            loadBracketEvents()
+                        }
+                    case .loaded:
+                        if bracketEvents.isEmpty {
+                            Text("No events are on right now.")
+                        }
+                        ForEach(bracketEvents) { event in
+                            Button {
+                                bracketSlug = event.slug
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading) {
+                                        Text(event.name)
+                                            .foregroundStyle(.primary)
+                                        if !event.details().isEmpty {
+                                            Text(event.details())
+                                                .font(.footnote)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                    }
+                                    Spacer()
+                                    if event.slug == bracketSlug {
+                                        Image(systemName: "checkmark")
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Which event")
+                } footer: {
+                    Text("The scoreboard follows the match on the event's stream tables.")
+                }
+                .onAppear {
+                    loadBracketEvents()
+                }
             case .centex, .upl:
                 Section {
                     Picker("Table", selection: $table) {

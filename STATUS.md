@@ -15,7 +15,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - On branch `claude/name-and-icon` (2026-12-01), not pushed yet because the Mac has no GitHub sign-in:
   - Our name ("Pool Streamer", a working name) and an icon made from the Billiards Collective mark with a red live dot.
   - The extras hidden. Settings shows only Streams, Scenes, Camera, DJI devices, GoPro and Recordings. The quick buttons are down to Mute, Lock screen and Portrait on the first page, with Mic, Record, Reload browser widgets, DJI devices and GoPro on the second. The Moblin store button is gone from the main screen.
-  - A **Scoreboard** screen at the top of Settings: pick CenTex, UPL, Quick Courier (Trinity), a Rack Em App table, or paste any link (the Billiards Collective bracket goes here for now), then "Put it on the stream". It keeps one web page overlay at 1920x1080 and adds it to every scene, so nobody opens Scenes or Widgets.
+  - A **Scoreboard** screen at the top of Settings: pick the Billiards Collective bracket (it lists the events that are on, from tournaments.billiardscollective.com, and you tap one), CenTex, UPL, Quick Courier (Trinity), a Rack Em App table, or paste any other link, then "Put it on the stream". It keeps one web page overlay at 1920x1080 and adds it to every scene, so nobody opens Scenes or Widgets.
   - "Show all settings" at the bottom of Settings brings everything back. Nothing was deleted.
 
 ## Next up
@@ -30,9 +30,10 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - Sign in to GitHub on the Mac so the branch can be pushed and a pull request opened.
 - A look at the cut-down app: what is still too much, what is missing.
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
-- The scoreboard link for a match on tournaments.billiardscollective.com, so the bracket gets its own choice on the Scoreboard screen instead of a pasted link.
+- The bracket's scoreboard follows only the match on the event's stream tables. A streamer at any other team match would show the stream tables' match. A scoreboard per match needs a change in `bc-bracket`, which deploys on merge and has its first real event Dec 5-6: Carmel's call whether that goes in before the event.
 
 ## Decisions
+- 2026-12-01: The Billiards Collective bracket gets the easiest path on the Scoreboard screen, and Quick Courier follows the same way later (Carmel). The app reads the bracket's public event list; nothing was changed in `bc-bracket` (Claude's call).
 - 2026-12-01: Putting an overlay on has to be as simple as it can be, for our own overlays: CenTex, the Billiards Collective bracket, Quick Courier and UPL (Carmel).
 - 2026-12-01: Beyond the scoreboard, a player should be able to promote and brand themselves on their stream, not only show themselves shooting pool (Carmel). Not built yet.
 - 2026-12-01: Buttons that aren't needed all the time go on the second page (Carmel). Which ones go where is Claude's call.
