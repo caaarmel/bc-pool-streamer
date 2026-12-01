@@ -391,6 +391,60 @@ struct PoolScoreboardSettingsView: View {
     @AppStorage("poolScoreboardRackEmCode") private var rackEmCode: String = ""
     @AppStorage("poolScoreboardLink") private var link: String = ""
     @State private var onStreamUrl: String = ""
+    @State private var shared: String = ""
+    @State private var sharedMessage: String = ""
+    @State private var sharedLooking = false
+
+    // One box for whatever link the player was given. It works out whose event it
+    // is (our bracket, DigitalPool, Rack Em App) and sets the rest of the screen up.
+    private func readShared() {
+        let text = shared.trim()
+        shared = ""
+        sharedMessage = ""
+        guard !text.isEmpty else {
+            return
+        }
+        let url = URL(string: text.contains("://") ? text : "https://\(text)")
+        let host = (url?.host ?? "").lowercased()
+        let parts = (url?.path ?? "").split(separator: "/").map(String.init)
+        if host == URL(string: poolBracketBaseUrl)?.host, let slug = parts.first, isValidPoolBracketSlug(slug) {
+            source = .bcBracket
+            if bracketSlug != slug {
+                bracketSlug = slug
+                bracketFollow = ""
+            }
+            loadBracketEvents()
+            loadBracketDetails()
+            sharedMessage = String(localized: "A Billiards Collective bracket. Pick your team below.")
+            return
+        }
+        if host.hasSuffix("rackemapp.com"), parts.count >= 3, parts[0] == "stream" {
+            source = .rackEm
+            rackEmCode = parts[parts.count - 1]
+            sharedMessage = String(localized: "A Rack Em App table.")
+            return
+        }
+        sharedLooking = true
+        Task { @MainActor in
+            let result = await poolFollowResolveLink(text)
+            sharedLooking = false
+            switch result {
+            case let .found(event, follow):
+                source = .digitalPool
+                digitalPoolFollow = follow
+                digitalPoolEvent = event
+                sharedMessage = follow.isEmpty
+                    ? String(localized: "Found the tournament. Pick yourself below.")
+                    : String(localized: "Found the match. Pick yourself below, or keep the match.")
+            case .notAvailable:
+                sharedMessage = String(localized: "That tournament can't be followed yet. Only tournaments set up for it can.")
+            case let .notRecognised(message):
+                sharedMessage = message ?? String(localized: "That link isn't one this app knows.")
+            case .failed:
+                sharedMessage = String(localized: "Couldn't check that link. Check the internet connection.")
+            }
+        }
+    }
     @State private var bracketEvents: [PoolBracketEvent] = []
     @State private var bracketEventsState: PoolBracketEventsState = .loading
 
@@ -453,6 +507,30 @@ struct PoolScoreboardSettingsView: View {
     var body: some View {
         Form {
             Section {
+                TextField("Paste the event's link", text: $shared)
+                    .keyboardType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                Button {
+                    readShared()
+                } label: {
+                    if sharedLooking {
+                        ProgressView()
+                    } else {
+                        Text("Find it")
+                    }
+                }
+                .disabled(shared.trim().isEmpty || sharedLooking)
+            } header: {
+                Text("Were you sent a link?")
+            } footer: {
+                if sharedMessage.isEmpty {
+                    Text("A tournament, bracket or match link. The app works out the rest. A scoring link is used once and not kept.")
+                } else {
+                    Text(sharedMessage)
+                }
+            }
+            Section {
                 Picker("Scoreboard", selection: $source) {
                     ForEach(PoolScoreboardSource.allCases, id: \.self) {
                         Text($0.rawValue)
@@ -461,7 +539,7 @@ struct PoolScoreboardSettingsView: View {
                 .pickerStyle(.inline)
                 .labelsHidden()
             } header: {
-                Text("Which scoreboard")
+                Text("Or pick the scorekeeper")
             }
             switch source {
             case .none:

@@ -117,12 +117,34 @@ private func poolFollowReadLink(_ link: String) async -> PoolFollowLinkAnswer? {
     return try? JSONDecoder().decode(PoolFollowLinkAnswer.self, from: data)
 }
 
+enum PoolFollowLinkResult {
+    case found(event: String, follow: String)
+    case notAvailable
+    case notRecognised(String?)
+    case failed
+}
+
+// What a pasted or shared link is, for any scorekeeper the follow page reads.
+func poolFollowResolveLink(_ link: String) async -> PoolFollowLinkResult {
+    guard let answer = await poolFollowReadLink(link) else {
+        return .failed
+    }
+    guard answer.ok, let event = answer.event else {
+        return .notRecognised(answer.message)
+    }
+    guard answer.available == true else {
+        return .notAvailable
+    }
+    if let match = answer.match {
+        return .found(event: event, follow: "match:\(match.key)")
+    }
+    return .found(event: event, follow: "")
+}
+
 struct PoolDigitalPoolSections: View {
     @AppStorage("poolScoreboardDpEvent") private var event: String = ""
     @AppStorage("poolScoreboardDpFollow") private var follow: String = ""
-    @State private var pasted: String = ""
-    @State private var message: String = ""
-    @State private var looking = false
+    @State private var nameFilter: String = ""
     @State private var events: [PoolFollowEvent] = []
     @State private var details: PoolFollowDetails?
     @State private var loadingDetails = false
@@ -159,44 +181,17 @@ struct PoolDigitalPoolSections: View {
         }
     }
 
-    private func choose(event newEvent: String, follow newFollow: String = "") {
+    private func choose(event newEvent: String) {
+        follow = ""
         event = newEvent
-        follow = newFollow
-        loadDetails()
     }
 
-    private func readPasted() {
-        let link = pasted.trim()
-        pasted = ""
-        guard !link.isEmpty else {
-            return
+    private func shownPlayers(_ players: [PoolFollowItem]) -> [PoolFollowItem] {
+        let wanted = nameFilter.trim().lowercased()
+        guard !wanted.isEmpty else {
+            return players
         }
-        looking = true
-        message = ""
-        Task { @MainActor in
-            let answer = await poolFollowReadLink(link)
-            looking = false
-            guard let answer else {
-                message = String(localized: "Couldn't check that link. Check the internet connection.")
-                return
-            }
-            guard answer.ok, let found = answer.event else {
-                message = answer.message ?? String(localized: "That isn't a DigitalPool tournament or match link.")
-                return
-            }
-            guard answer.available == true else {
-                message = String(localized: "That tournament can't be followed yet. Only tournaments set up for it can.")
-                return
-            }
-            if let match = answer.match {
-                choose(event: found, follow: "match:\(match.key)")
-                message = String(localized: "Found the match. Follow it, or pick one of its players below.")
-            } else {
-                choose(event: found)
-                message = String(localized: "Found the tournament. Pick who to follow below.")
-            }
-            loadEvents()
-        }
+        return players.filter { ($0.name ?? "").lowercased().contains(wanted) }
     }
 
     private func followRow(title: String, value: String) -> some View {
@@ -217,20 +212,6 @@ struct PoolDigitalPoolSections: View {
     var body: some View {
         Group {
             Section {
-                TextField("Paste a DigitalPool link", text: $pasted)
-                    .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                Button {
-                    readPasted()
-                } label: {
-                    if looking {
-                        ProgressView()
-                    } else {
-                        Text("Find it")
-                    }
-                }
-                .disabled(pasted.trim().isEmpty || looking)
                 ForEach(events) { item in
                     Button {
                         if item.event != event {
@@ -249,16 +230,15 @@ struct PoolDigitalPoolSections: View {
                 }
             } header: {
                 Text("Which tournament")
-            } footer: {
-                if message.isEmpty {
-                    Text("Paste the tournament's link, or the match link DigitalPool texts a player. A match link is used once to find the match and is not kept.")
-                } else {
-                    Text(message)
-                }
             }
             .onAppear {
                 loadEvents()
                 loadDetails()
+            }
+            .onChange(of: event) { _ in
+                nameFilter = ""
+                loadDetails()
+                loadEvents()
             }
             if !event.isEmpty {
                 if let details {
@@ -270,26 +250,30 @@ struct PoolDigitalPoolSections: View {
                             }
                         }
                     }
+                    if !details.players.isEmpty {
+                        Section {
+                            if details.players.count > 8 {
+                                TextField("Find your name", text: $nameFilter)
+                                    .autocorrectionDisabled()
+                            }
+                            ForEach(shownPlayers(details.players)) { player in
+                                followRow(title: player.name ?? player.id, value: "player:\(player.id)")
+                            }
+                        } header: {
+                            Text("Which one is you?")
+                        } footer: {
+                            Text("The scoreboard stays with this player all event, whichever table they play on.")
+                        }
+                    }
                     if !details.matches.isEmpty {
                         Section {
                             ForEach(details.matches) { match in
                                 followRow(title: match.title(), value: "match:\(match.key)")
                             }
                         } header: {
-                            Text("Follow a match")
+                            Text("Or follow a match")
                         } footer: {
                             Text("The matches being played now.")
-                        }
-                    }
-                    if !details.players.isEmpty {
-                        Section {
-                            ForEach(details.players) { player in
-                                followRow(title: player.name ?? player.id, value: "player:\(player.id)")
-                            }
-                        } header: {
-                            Text("Follow a player")
-                        } footer: {
-                            Text("The scoreboard stays with this player all event, whichever table they play on.")
                         }
                     }
                     if !details.tables.isEmpty {
