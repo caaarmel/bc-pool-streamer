@@ -41,6 +41,38 @@ private func isValidPoolBracketSlug(_ slug: String) -> Bool {
     !slug.isEmpty && slug.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-" || $0 == "_") }
 }
 
+struct PoolBracketTeam: Codable, Identifiable {
+    let id: String
+    let name: String
+}
+
+struct PoolBracketTable: Codable, Identifiable {
+    let id: String
+    let label: String
+}
+
+struct PoolBracketDetails: Codable {
+    let teams: [PoolBracketTeam]
+    let tables: [PoolBracketTable]
+}
+
+// An event's teams and tables, from the bracket's public event view.
+private func loadPoolBracketDetails(slug: String) async -> PoolBracketDetails? {
+    guard isValidPoolBracketSlug(slug), let url = URL(string: "\(poolBracketBaseUrl)/api/e/\(slug)") else {
+        return nil
+    }
+    var request = URLRequest(url: url)
+    request.timeoutInterval = 10
+    guard let (data, response) = try? await URLSession.shared.data(for: request),
+          (response as? HTTPURLResponse)?.statusCode == 200,
+          let details = try? JSONDecoder().decode(PoolBracketDetails.self, from: data)
+    else {
+        return nil
+    }
+    return PoolBracketDetails(teams: details.teams.filter { isValidPoolBracketSlug($0.id) },
+                              tables: details.tables.filter { isValidPoolBracketSlug($0.id) })
+}
+
 // The events that are on, from the bracket's own public list.
 private func loadPoolBracketEvents() async -> [PoolBracketEvent]? {
     guard let url = URL(string: "\(poolBracketBaseUrl)/api/events") else {
@@ -60,6 +92,7 @@ private func loadPoolBracketEvents() async -> [PoolBracketEvent]? {
 func makePoolScoreboardUrl(source: PoolScoreboardSource,
                            table: Int,
                            bracketSlug: String,
+                           bracketFollow: String,
                            trinityTable: String,
                            rackEmCode: String,
                            link: String) -> String?
@@ -71,7 +104,12 @@ func makePoolScoreboardUrl(source: PoolScoreboardSource,
         guard isValidPoolBracketSlug(bracketSlug) else {
             return nil
         }
-        return "\(poolBracketBaseUrl)/\(bracketSlug)/overlay"
+        // bracketFollow is "" for the stream tables, "team:<id>" or "table:<id>".
+        let parts = bracketFollow.split(separator: ":", maxSplits: 1).map(String.init)
+        guard parts.count == 2, ["team", "table"].contains(parts[0]), isValidPoolBracketSlug(parts[1]) else {
+            return "\(poolBracketBaseUrl)/\(bracketSlug)/overlay"
+        }
+        return "\(poolBracketBaseUrl)/\(bracketSlug)/overlay?\(parts[0])=\(parts[1])"
     case .centex:
         return table == 1
             ? "https://overlay.centexpooltour.com/"
@@ -156,12 +194,44 @@ struct PoolScoreboardSettingsView: View {
     @AppStorage("poolScoreboardSource") private var source: PoolScoreboardSource = .none
     @AppStorage("poolScoreboardTable") private var table: Int = 1
     @AppStorage("poolScoreboardBracketSlug") private var bracketSlug: String = ""
+    @AppStorage("poolScoreboardBracketFollow") private var bracketFollow: String = ""
     @AppStorage("poolScoreboardTrinityTable") private var trinityTable: String = ""
     @AppStorage("poolScoreboardRackEmCode") private var rackEmCode: String = ""
     @AppStorage("poolScoreboardLink") private var link: String = ""
     @State private var onStreamUrl: String = ""
     @State private var bracketEvents: [PoolBracketEvent] = []
     @State private var bracketEventsState: PoolBracketEventsState = .loading
+
+    @State private var bracketDetails: PoolBracketDetails?
+
+    private func loadBracketDetails() {
+        bracketDetails = nil
+        let slug = bracketSlug
+        guard !slug.isEmpty else {
+            return
+        }
+        Task { @MainActor in
+            let details = await loadPoolBracketDetails(slug: slug)
+            if slug == bracketSlug {
+                bracketDetails = details
+            }
+        }
+    }
+
+    private func followRow(title: String, value: String) -> some View {
+        Button {
+            bracketFollow = value
+        } label: {
+            HStack {
+                Text(title)
+                    .foregroundStyle(.primary)
+                Spacer()
+                if bracketFollow == value {
+                    Image(systemName: "checkmark")
+                }
+            }
+        }
+    }
 
     private func loadBracketEvents() {
         bracketEventsState = .loading
@@ -179,6 +249,7 @@ struct PoolScoreboardSettingsView: View {
         makePoolScoreboardUrl(source: source,
                               table: table,
                               bracketSlug: bracketSlug,
+                              bracketFollow: bracketFollow,
                               trinityTable: trinityTable,
                               rackEmCode: rackEmCode,
                               link: link)
@@ -218,7 +289,11 @@ struct PoolScoreboardSettingsView: View {
                         }
                         ForEach(bracketEvents) { event in
                             Button {
-                                bracketSlug = event.slug
+                                if bracketSlug != event.slug {
+                                    bracketSlug = event.slug
+                                    bracketFollow = ""
+                                    loadBracketDetails()
+                                }
                             } label: {
                                 HStack {
                                     VStack(alignment: .leading) {
@@ -240,11 +315,31 @@ struct PoolScoreboardSettingsView: View {
                     }
                 } header: {
                     Text("Which event")
-                } footer: {
-                    Text("The scoreboard follows the match on the event's stream tables.")
                 }
                 .onAppear {
                     loadBracketEvents()
+                    loadBracketDetails()
+                }
+                if let bracketDetails, !bracketSlug.isEmpty {
+                    Section {
+                        ForEach(bracketDetails.teams) { team in
+                            followRow(title: team.name, value: "team:\(team.id)")
+                        }
+                    } header: {
+                        Text("Follow a team")
+                    } footer: {
+                        Text("The scoreboard stays with this team all event, whichever table they play on.")
+                    }
+                    Section {
+                        followRow(title: String("The event's stream tables"), value: "")
+                        ForEach(bracketDetails.tables) { table in
+                            followRow(title: String("Table \(table.label)"), value: "table:\(table.id)")
+                        }
+                    } header: {
+                        Text("Or follow a table")
+                    } footer: {
+                        Text("For a camera that stays on one table. The scoreboard shows whichever match is played there.")
+                    }
                 }
             case .centex, .upl:
                 Section {
