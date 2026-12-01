@@ -33,6 +33,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
 
 ## Decisions
+- 2026-12-01: DoggedIt Live Streaming was free. Carmel's read is that it stalled because its developer had no incentive to keep it going, not because streamers wouldn't use it (Carmel). So the open question for this app is what pays for its upkeep, not whether to charge for the download.
 - 2026-12-01: The app needs a real portrait mode for people's phones (Carmel).
 - 2026-12-01: This is an app for players to use, not one tailored to Carmel and her own events. CenTex can stay because those are her tournaments. DigitalPool belongs on the Scoreboard screen as a source: an easy way to read the tournament from its link, with the same follow-a-table and follow-a-player choices as the Billiards Collective bracket (Carmel). Not built; it needs a follow link and a public list in `bc-broadcast` first.
 - 2026-12-01: CenTex should work the same way as the bracket: follow a table or follow a player (Carmel). Not built. It is work in `bc-broadcast` first (a follow link on the overlay and a public list of tables and players), then a small change here.
