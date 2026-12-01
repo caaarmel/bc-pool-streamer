@@ -14,7 +14,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 ## In progress
 - On branch `claude/name-and-icon` (2026-12-01), in a pull request:
   - Our name ("Pool Streamer", a working name) and an icon made from the Billiards Collective mark with a red live dot.
-  - The extras hidden. Settings shows only Streams, Scenes, Camera, DJI devices, GoPro and Recordings. The quick buttons are Mute, Lock screen, Portrait, Reload browser widgets, Snapshot and Instant replay on the first page, with Mic, Record, Bitrate, Grid, DJI devices and GoPro on the second. The Moblin store button is gone from the main screen.
+  - The extras hidden. Settings shows only Streams, Scenes, Camera, Moblink, DJI devices, GoPro and Recordings. The quick buttons are Mute, Lock screen, Portrait, Reload browser widgets, Snapshot and Instant replay on the first page, with Mic, Record, Bitrate, Grid, DJI devices and GoPro on the second. The Moblin store button is gone from the main screen.
   - A **Scoreboard** screen at the top of Settings: pick the Billiards Collective bracket (it lists the events that are on, from tournaments.billiardscollective.com; you tap one, then tap a team to follow, or a table, or the event's stream tables), CenTex, UPL, Quick Courier (Trinity), a Rack Em App table, or paste any other link, then "Put it on the stream". It keeps one web page overlay at 1920x1080 and adds it to every scene, so nobody opens Scenes or Widgets.
   - "Show all settings" at the bottom of Settings brings everything back. Nothing was deleted.
 
@@ -27,7 +27,9 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 
 ## Waiting on Carmel
 - The app icon: the Billiards Collective design system has its own app icons (`bc-app-icon`) and says nothing is added to the cube and no other colours are used. The current icon is the mark with a red dot added by Claude, which breaks both. Swap to the brand's own icon?
-- Placing the portrait scoreboard (2026-12-01): a Scoreboard button sits beside the gear on the camera screen and opens a small panel (up or down, side, size) that moves the scoreboard while you watch. The same choices are in Settings → Scoreboard. caaarmel/bc-bracket#34 is live; #35 (moving with no reload) is not merged, and until it is each change reloads the scoreboard. Not yet seen on the iPad.
+- One place for the scoreboard (2026-12-01): the teal Score button beside the gear opens the whole Scoreboard screen: which scoreboard, who to follow, and where it sits in portrait. It is no longer in Settings. Built and installed; not yet seen on the iPad.
+- DigitalPool works like the bracket (2026-12-01): choose "DigitalPool tournament", paste the tournament's link or the match link a player is texted (or tap a listed tournament), then follow a match, a player or a table. It uses `stream.billiardscollective.com` (bc-broadcast's follow links). The live addresses were checked from the Mac against the practice tournament; not yet tried on the iPad. Limits: only tournaments loaded on a deck plus the practice tournament can be followed, and that scoreboard has no tall layout or placement choices yet.
+- Moblink is back in Settings (Carmel, 2026-12-01).
 - The camera screen has three places to go (the icons, the gear, the red Setup button) and that is confusing (Carmel, 2026-12-01). Proposed, not built: icons for what you touch during a stream, the gear for what you set once, and the red button only ever for going live.
 - Portrait works on the iPad (Carmel's screenshot, 2026-12-01): the Portrait button gives a real vertical stream and the bracket's tall scoreboard (caaarmel/bc-bracket#32, merged and live) lines up over the camera. It can't be switched while live or recording. The thin white line with an arrow across the screen is Moblin's chat divider. It was hidden, then put back because Carmel uses it to line up the shot. The tall scoreboard was in the way of the table (Carmel); a smaller one near the top is in caaarmel/bc-bracket#33, not merged. Still open: tall layouts for the other scoreboards (CenTex, UPL, Quick Courier; Rack Em App's is theirs).
 - The Scoreboard screen still lists Carmel's own sources by name (CenTex, UPL, Quick Courier). For a players' app it should be organised by where the match lives (a Billiards Collective bracket, DigitalPool, Rack Em App, any link). Which of her own stay on the list is her call.
@@ -36,6 +38,9 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
 
 ## Decisions
+- 2026-12-01: The score and the score's layout must not be two settings in two places (Carmel). Both now live behind the Score button.
+- 2026-12-01: Pasting a DigitalPool tournament link must work like the Billiards Collective bracket, not show DigitalPool's own page (Carmel).
+- 2026-12-01: Yes to Moblink (Carmel).
 - 2026-12-01: Bring back Bitrate, Instant replay, Snapshot and Grid (Carmel). Which page each sits on is Claude's call.
 - 2026-12-01: The Scoreboard button is the heart of the app and its icon was not obvious (Carmel). It is now filled in teal with "Score" under it (Claude's call on the look).
 - 2026-12-01: Carmel asked whether ready-made scenes like Back, Front and PiP make sense for players who aren't technical. Claude's view: yes, three with plain names and no scene editing. The names are short: Table, Me, Both (Carmel). Not built.

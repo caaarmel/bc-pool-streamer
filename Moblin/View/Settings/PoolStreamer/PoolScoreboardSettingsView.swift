@@ -9,6 +9,7 @@ private let poolScoreboardWidgetName = "Pool Streamer scoreboard"
 enum PoolScoreboardSource: String, CaseIterable {
     case none = "No scoreboard"
     case bcBracket = "Billiards Collective bracket"
+    case digitalPool = "DigitalPool tournament"
     case centex = "CenTex Pool Tour"
     case upl = "UPL San Antonio"
     case trinity = "Quick Courier (Trinity)"
@@ -98,6 +99,8 @@ func makePoolScoreboardUrl(source: PoolScoreboardSource,
                            bracketSlug: String,
                            bracketFollow: String,
                            portraitPlace: String = "",
+                           digitalPoolEvent: String = "",
+                           digitalPoolFollow: String = "",
                            trinityTable: String,
                            rackEmCode: String,
                            link: String) -> String?
@@ -126,6 +129,8 @@ func makePoolScoreboardUrl(source: PoolScoreboardSource,
             query.append(portraitPlace)
         }
         return query.isEmpty ? base : "\(base)?\(query.joined(separator: "&"))"
+    case .digitalPool:
+        return makePoolFollowUrl(event: digitalPoolEvent, follow: digitalPoolFollow)
     case .centex:
         return table == 1
             ? "https://overlay.centexpooltour.com/"
@@ -286,7 +291,7 @@ struct PoolScoreboardPlacementView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Move the scoreboard")
+            Text("Where it sits")
                 .font(.headline)
             Picker("Up or down", selection: $portraitAt) {
                 Text("Top").tag("top")
@@ -343,10 +348,20 @@ struct PoolScoreboardButton: View {
             .contentShape(Rectangle())
         }
         .popover(isPresented: $presenting) {
-            PoolScoreboardPlacementView(model: model)
-                .padding()
-                .frame(width: 340)
-                .presentationCompactAdaptation(.popover)
+            // Which scoreboard, who to follow and where it sits: one place for all of it.
+            NavigationStack {
+                PoolScoreboardSettingsView(model: model)
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done") {
+                                presenting = false
+                            }
+                        }
+                    }
+            }
+            .frame(minWidth: 380, idealWidth: 420, minHeight: 480, idealHeight: 640)
+            .presentationDetents([.medium, .large])
         }
     }
 }
@@ -360,6 +375,8 @@ struct PoolScoreboardSettingsView: View {
     @AppStorage("poolScoreboardPortraitAt") private var portraitAt: String = "top"
     @AppStorage("poolScoreboardPortraitSide") private var portraitSide: String = "left"
     @AppStorage("poolScoreboardPortraitSize") private var portraitSize: String = "m"
+    @AppStorage("poolScoreboardDpEvent") private var digitalPoolEvent: String = ""
+    @AppStorage("poolScoreboardDpFollow") private var digitalPoolFollow: String = ""
     @AppStorage("poolScoreboardTrinityTable") private var trinityTable: String = ""
     @AppStorage("poolScoreboardRackEmCode") private var rackEmCode: String = ""
     @AppStorage("poolScoreboardLink") private var link: String = ""
@@ -416,6 +433,8 @@ struct PoolScoreboardSettingsView: View {
                               bracketSlug: bracketSlug,
                               bracketFollow: bracketFollow,
                               portraitPlace: "at=\(portraitAt)&side=\(portraitSide)&size=\(portraitSize)",
+                              digitalPoolEvent: digitalPoolEvent,
+                              digitalPoolFollow: digitalPoolFollow,
                               trinityTable: trinityTable,
                               rackEmCode: rackEmCode,
                               link: link)
@@ -506,12 +525,9 @@ struct PoolScoreboardSettingsView: View {
                     } footer: {
                         Text("For a camera that stays on one table. The scoreboard shows whichever match is played there.")
                     }
-                    Section {
-                        PoolScoreboardPlacementView(model: model)
-                    } footer: {
-                        Text("It moves as you choose. The same choices are on the camera screen, beside the gear.")
-                    }
                 }
+            case .digitalPool:
+                PoolDigitalPoolSections()
             case .centex, .upl:
                 Section {
                     Picker("Table", selection: $table) {
@@ -565,6 +581,13 @@ struct PoolScoreboardSettingsView: View {
                     Text("No scoreboard is on the stream.")
                 } else {
                     Text("On the stream now: \(onStreamUrl)")
+                }
+            }
+            if source == .bcBracket {
+                Section {
+                    PoolScoreboardPlacementView(model: model)
+                } footer: {
+                    Text("It moves as you choose, on a portrait stream.")
                 }
             }
         }

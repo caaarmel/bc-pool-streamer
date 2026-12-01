@@ -79,13 +79,8 @@ private struct SettingsContentView: View {
     @ObservedObject var database: Database
 
     var body: some View {
-        Section {
-            NavigationLink {
-                PoolScoreboardSettingsView(model: model)
-            } label: {
-                Label("Scoreboard", systemImage: "rectangle.bottomthird.inset.filled")
-            }
-        }
+        // Pool Streamer: the scoreboard has its own button on the camera screen (Score),
+        // so it is not repeated here.
         Section {
             NavigationLink {
                 StreamsSettingsView(createStreamWizard: model.createStreamWizard, database: database)
@@ -174,12 +169,10 @@ private struct SettingsContentView: View {
                     Label("Talkback", systemImage: "speaker.wave.2.bubble.left")
                 }
             }
-            if database.showAllSettings {
-                NavigationLink {
-                    MoblinkSettingsView(status: model.statusOther, streamer: database.moblink.streamer)
-                } label: {
-                    Label("Moblink", systemImage: "app.connected.to.app.below.fill")
-                }
+            NavigationLink {
+                MoblinkSettingsView(status: model.statusOther, streamer: database.moblink.streamer)
+            } label: {
+                Label("Moblink", systemImage: "app.connected.to.app.below.fill")
             }
             if database.showAllSettings {
                 NavigationLink {
