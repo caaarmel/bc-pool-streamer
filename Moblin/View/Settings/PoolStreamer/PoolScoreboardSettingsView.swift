@@ -533,7 +533,7 @@ struct PoolScoreboardSettingsView: View {
             Section {
                 Picker("Scoreboard", selection: $source) {
                     ForEach(PoolScoreboardSource.allCases, id: \.self) {
-                        Text($0.rawValue)
+                        Text($0 == .digitalPool ? String("DigitalPool or CueScore tournament") : $0.rawValue)
                     }
                 }
                 .pickerStyle(.inline)
