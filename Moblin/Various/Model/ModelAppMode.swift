@@ -1,12 +1,31 @@
 import AVFoundation
 import Foundation
 
+// Pool Streamer: the only quick buttons shown unless "Show all settings" is on.
+private let poolStreamerQuickButtons: Set<SettingsQuickButtonType> = [
+    .mute,
+    .mic,
+    .record,
+    .lockScreen,
+    .portrait,
+    .reloadBrowserWidgets,
+    .djiDevices,
+    .goPro,
+]
+
 extension Model {
+    func isPoolStreamerSimple() -> Bool {
+        !database.showAllSettings
+    }
+
     func isChatPhone() -> Bool {
         database.appMode == .chatPhone
     }
 
     func isQuickButtonAllowed(type: SettingsQuickButtonType) -> Bool {
+        if isPoolStreamerSimple(), !poolStreamerQuickButtons.contains(type) {
+            return false
+        }
         guard isChatPhone() else {
             return true
         }

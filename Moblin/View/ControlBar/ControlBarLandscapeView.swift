@@ -136,19 +136,22 @@ private struct StatusView: View {
 private struct IconAndSettingsView: View {
     let model: Model
     @ObservedObject var store: Store
+    @ObservedObject var database: Database
 
     var body: some View {
         HCenter {
-            Button {
-                model.toggleShowingPanel(type: nil, panel: .store)
-            } label: {
-                Image("\(store.iconImage)NoBackground")
-                    .interpolation(.high)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: controlBarButtonSize, height: controlBarButtonSize)
+            if database.showAllSettings {
+                Button {
+                    model.toggleShowingPanel(type: nil, panel: .store)
+                } label: {
+                    Image("\(store.iconImage)NoBackground")
+                        .interpolation(.high)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: controlBarButtonSize, height: controlBarButtonSize)
+                }
+                .buttonStyle(.borderless)
             }
-            .buttonStyle(.borderless)
             Button {
                 model.toggleShowingPanel(type: nil, panel: .settings)
             } label: {
@@ -207,7 +210,7 @@ private struct MainPageView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            IconAndSettingsView(model: model, store: store)
+            IconAndSettingsView(model: model, store: store, database: model.database)
                 .padding(.vertical, 2)
                 .frame(width: buttonsWidth())
             ControlBarLandscapePageView(model: model,

@@ -12,21 +12,28 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - The whole app built on the free account, watch parts included. Nothing was left out.
 
 ## In progress
-- Our name ("Pool Streamer", a working name) and a first icon (an 8-ball on felt with a red live dot), on branch `claude/name-and-icon` (2026-12-01).
+- On branch `claude/name-and-icon` (2026-12-01), not pushed yet because the Mac has no GitHub sign-in:
+  - Our name ("Pool Streamer", a working name) and an icon made from the Billiards Collective mark with a red live dot.
+  - The extras hidden. Settings shows only Streams, Scenes, Camera, DJI devices, GoPro and Recordings. The quick buttons are down to Mute, Mic, Record, Lock screen, Portrait, Reload browser widgets, DJI devices and GoPro, all on one page. The Moblin store button is gone from the main screen.
+  - "Show all settings" at the bottom of Settings brings everything back. Nothing was deleted.
 
 ## Next up
-1. Hide everything a pool streamer doesn't need. Hide, don't delete, so Moblin's updates stay easy to bring in.
+1. Carmel tries the cut-down app on the iPad and says what is still too much or now missing.
 2. Main screen: camera with the scoreboard, Go live, Mute, Zoom, Lock. Nothing else.
 3. One setup screen in plain words: where the stream goes and the scoreboard link.
 4. Landscape and portrait.
 5. A full test stream before the ACS playoffs (Dec 5-6).
 
 ## Waiting on Carmel
-- The app's real name, and whether the first icon is fine for now.
-- What felt like too much in Moblin the weekend of Nov 8, before anything is hidden.
+- The app's real name.
+- Sign in to GitHub on the Mac so the branch can be pushed and a pull request opened.
+- A look at the cut-down app: what is still too much, what is missing.
 
 ## Decisions
-- 2026-12-01: Working name "Pool Streamer" and a first-pass icon, so it's never mixed up with stock Moblin on the iPad. Both are easy to change (Claude's call, waiting on Carmel).
+- 2026-12-01: The icon is based on the Billiards Collective mark and design (Carmel). The red live dot is Claude's addition.
+- 2026-12-01: Too many buttons and too many settings; the gimmicky ones just take up space. DJI (her Osmo) and GoPro stay, because she uses them (Carmel).
+- 2026-12-01: Hidden things sit behind Moblin's own "Show all settings" switch instead of a new one, so the change to Moblin's code stays small (Claude's call).
+- 2026-12-01: Working name "Pool Streamer", so it's never mixed up with stock Moblin on the iPad. Easy to change (Claude's call, waiting on Carmel).
 - 2026-12-01: The app's bundle name is `com.billiardscollective.poolstreamer`, from `bc-mobile-streamer/docs/mac-setup.md`.
 
 ## Gotchas
