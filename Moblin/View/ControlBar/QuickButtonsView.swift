@@ -341,6 +341,10 @@ struct QuickButtonsInnerView: View {
     }
 
     private func portraitAction() {
+        if model.isPoolStreamerSimple() {
+            model.togglePoolStreamPortrait()
+            return
+        }
         model.setDisplayPortrait(portrait: !model.database.portrait)
         model.attachCamera()
     }

@@ -168,6 +168,32 @@ extension Model {
         return widget.browser.url
     }
 
+    // Scoreboards are drawn wide (1920 x 1080). On a portrait stream the page gets a
+    // tall frame instead, and a scoreboard with a tall layout of its own uses it.
+    private func sizePoolScoreboard(widget: SettingsWidget) {
+        widget.browser.width = stream.portrait ? 1080 : 1920
+        widget.browser.height = stream.portrait ? 1920 : 1080
+    }
+
+    // Pool Streamer: Portrait means a real vertical stream, not only a turned screen.
+    func togglePoolStreamPortrait() {
+        guard !isLive, !isRecording else {
+            makeErrorToast(title: String(localized: "Stop the stream before turning it"))
+            return
+        }
+        stream.portrait.toggle()
+        database.portrait = false
+        if let widget = poolScoreboardWidget() {
+            sizePoolScoreboard(widget: widget)
+        }
+        setCurrentStream(stream: stream)
+        reloadStream()
+        resetSelectedScene(changeScene: false)
+        updateOrientation()
+        updateOrientationLock()
+        setQuickButton(type: .portrait, isOn: stream.portrait)
+    }
+
     func setPoolScoreboard(url: String) {
         if url.isEmpty {
             if let widget = poolScoreboardWidget() {
@@ -182,11 +208,10 @@ extension Model {
             } else {
                 widget = SettingsWidget(name: poolScoreboardWidgetName)
                 widget.type = .browser
-                widget.browser.width = 1920
-                widget.browser.height = 1080
                 widget.browser.baseFps = 10
                 database.widgets.append(widget)
             }
+            sizePoolScoreboard(widget: widget)
             widget.browser.url = url
             widget.enabled = true
             for scene in database.scenes where !scene.widgets.contains(where: { $0.widgetId == widget.id }) {

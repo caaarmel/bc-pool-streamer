@@ -1309,6 +1309,9 @@ final class Model: NSObject, ObservableObject {
         bonding.statisticsFormatter.setNetworkInterfaceNames(database.networkInterfaceNames)
         reloadTeslaVehicle()
         updateQuickButtonPairs()
+        if isPoolStreamerSimple() {
+            setQuickButton(type: .portrait, isOn: stream.portrait)
+        }
         setQuickButton(type: .blurFaces, isOn: database.face.blurFaces)
         setQuickButton(type: .blurText, isOn: database.face.blurText)
         setQuickButton(type: .privacy, isOn: database.face.blurBackground)
