@@ -97,6 +97,7 @@ func makePoolScoreboardUrl(source: PoolScoreboardSource,
                            table: Int,
                            bracketSlug: String,
                            bracketFollow: String,
+                           portraitPlace: String = "",
                            trinityTable: String,
                            rackEmCode: String,
                            link: String) -> String?
@@ -110,20 +111,21 @@ func makePoolScoreboardUrl(source: PoolScoreboardSource,
         }
         // bracketFollow is "" for the stream tables, "team:<team id>" or
         // "tables:<table label>", matching the bracket's ?team= and ?tables= links.
+        // portraitPlace is "at=..&side=..&size=..": where the scoreboard sits on a tall picture.
         let parts = bracketFollow.split(separator: ":", maxSplits: 1).map(String.init)
         let base = "\(poolBracketBaseUrl)/\(bracketSlug)/overlay"
-        guard parts.count == 2 else {
-            return base
-        }
-        if parts[0] == "team", isValidPoolBracketSlug(parts[1]) {
-            return "\(base)?team=\(parts[1])"
-        }
-        if parts[0] == "tables", isValidPoolBracketTableLabel(parts[1]),
-           let label = parts[1].addingPercentEncoding(withAllowedCharacters: .alphanumerics)
+        var query: [String] = []
+        if parts.count == 2, parts[0] == "team", isValidPoolBracketSlug(parts[1]) {
+            query.append("team=\(parts[1])")
+        } else if parts.count == 2, parts[0] == "tables", isValidPoolBracketTableLabel(parts[1]),
+                  let label = parts[1].addingPercentEncoding(withAllowedCharacters: .alphanumerics)
         {
-            return "\(base)?tables=\(label)"
+            query.append("tables=\(label)")
         }
-        return base
+        if !portraitPlace.isEmpty {
+            query.append(portraitPlace)
+        }
+        return query.isEmpty ? base : "\(base)?\(query.joined(separator: "&"))"
     case .centex:
         return table == 1
             ? "https://overlay.centexpooltour.com/"
@@ -234,6 +236,9 @@ struct PoolScoreboardSettingsView: View {
     @AppStorage("poolScoreboardTable") private var table: Int = 1
     @AppStorage("poolScoreboardBracketSlug") private var bracketSlug: String = ""
     @AppStorage("poolScoreboardBracketFollow") private var bracketFollow: String = ""
+    @AppStorage("poolScoreboardPortraitAt") private var portraitAt: String = "top"
+    @AppStorage("poolScoreboardPortraitSide") private var portraitSide: String = "left"
+    @AppStorage("poolScoreboardPortraitSize") private var portraitSize: String = "m"
     @AppStorage("poolScoreboardTrinityTable") private var trinityTable: String = ""
     @AppStorage("poolScoreboardRackEmCode") private var rackEmCode: String = ""
     @AppStorage("poolScoreboardLink") private var link: String = ""
@@ -289,6 +294,7 @@ struct PoolScoreboardSettingsView: View {
                               table: table,
                               bracketSlug: bracketSlug,
                               bracketFollow: bracketFollow,
+                              portraitPlace: "at=\(portraitAt)&side=\(portraitSide)&size=\(portraitSize)",
                               trinityTable: trinityTable,
                               rackEmCode: rackEmCode,
                               link: link)
@@ -378,6 +384,29 @@ struct PoolScoreboardSettingsView: View {
                         Text("Or follow a table")
                     } footer: {
                         Text("For a camera that stays on one table. The scoreboard shows whichever match is played there.")
+                    }
+                    Section {
+                        Picker("Up or down", selection: $portraitAt) {
+                            Text("Top").tag("top")
+                            Text("Upper").tag("upper")
+                            Text("Middle").tag("middle")
+                            Text("Lower").tag("lower")
+                            Text("Bottom").tag("bottom")
+                        }
+                        Picker("Side", selection: $portraitSide) {
+                            Text("Left").tag("left")
+                            Text("Middle").tag("center")
+                            Text("Right").tag("right")
+                        }
+                        Picker("Size", selection: $portraitSize) {
+                            Text("Small").tag("s")
+                            Text("Medium").tag("m")
+                            Text("Large").tag("l")
+                        }
+                    } header: {
+                        Text("Where it sits in portrait")
+                    } footer: {
+                        Text("Move it off the table. Tap \"Put it on the stream\" again after changing these.")
                     }
                 }
             case .centex, .upl:

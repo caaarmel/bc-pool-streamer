@@ -26,6 +26,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 5. A full test stream before the ACS playoffs (Dec 5-6).
 
 ## Waiting on Carmel
+- Placing the portrait scoreboard: the Scoreboard screen has three pickers for a bracket event (up or down, side, size). They take effect once caaarmel/bc-bracket#34 is merged; until then the scoreboard stays top middle.
 - Portrait works on the iPad (Carmel's screenshot, 2026-12-01): the Portrait button gives a real vertical stream and the bracket's tall scoreboard (caaarmel/bc-bracket#32, merged and live) lines up over the camera. It can't be switched while live or recording. The thin white line with an arrow across the screen is Moblin's chat divider. It was hidden, then put back because Carmel uses it to line up the shot. The tall scoreboard was in the way of the table (Carmel); a smaller one near the top is in caaarmel/bc-bracket#33, not merged. Still open: tall layouts for the other scoreboards (CenTex, UPL, Quick Courier; Rack Em App's is theirs).
 - The Scoreboard screen still lists Carmel's own sources by name (CenTex, UPL, Quick Courier). For a players' app it should be organised by where the match lives (a Billiards Collective bracket, DigitalPool, Rack Em App, any link). Which of her own stay on the list is her call.
 - The app's real name.
@@ -33,6 +34,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
 
 ## Decisions
+- 2026-12-01: Top middle is not a standard place for the scoreboard, and the right place depends on where the table is in the shot, so the streamer must be able to move it (Carmel). Three pickers with fixed choices, starting at top left, are Claude's call.
 - 2026-12-01: Keep the white line on the camera screen; it helps line up the shot (Carmel).
 - 2026-12-01: Portrait has less room, so the streamer should be able to adjust how the scoreboard looks (Carmel). Proposed, not built: a few fixed choices (size, top or bottom, how much detail), not a free editor (Claude).
 - 2026-12-01: The aim is to draw every scoreboard in our own design from the original score data, as was done for CenTex and UPL from DigitalPool (Carmel). Proposed, not built: one scoreboard page with sources feeding it and looks on top (Claude).
