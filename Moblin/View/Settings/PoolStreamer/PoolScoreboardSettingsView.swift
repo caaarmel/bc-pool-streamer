@@ -304,7 +304,6 @@ struct PoolScoreboardPlacementView: View {
             Picker("Up or down", selection: $portraitAt) {
                 Text("Top").tag("top")
                 Text("Upper").tag("upper")
-                Text("Middle").tag("middle")
                 Text("Lower").tag("lower")
                 Text("Bottom").tag("bottom")
             }
@@ -321,9 +320,12 @@ struct PoolScoreboardPlacementView: View {
                 Text("Large").tag("l")
             }
             .pickerStyle(.segmented)
-            Text("For a portrait stream.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+        }
+        .onAppear {
+            // the dead centre of the picture is never where a scoreboard belongs
+            if portraitAt == "middle" {
+                portraitAt = "upper"
+            }
         }
         .onChange(of: portraitAt) { _ in apply() }
         .onChange(of: portraitSide) { _ in apply() }
@@ -591,11 +593,13 @@ struct PoolScoreboardSettingsView: View {
                     Text("On the stream now: \(onStreamUrl)")
                 }
             }
-            if source == .bcBracket || source == .digitalPool {
+            // Only a portrait stream has room to move the scoreboard; a wide one keeps
+            // its bar along the bottom.
+            if model.stream.portrait, source == .bcBracket || source == .digitalPool {
                 Section {
                     PoolScoreboardPlacementView(model: model)
                 } footer: {
-                    Text("It moves as you choose, on a portrait stream.")
+                    Text("It moves as you choose.")
                 }
             }
         }
