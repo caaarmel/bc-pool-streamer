@@ -403,13 +403,16 @@ struct StreamOverlayChatView: View {
                             }
                         }
                         .frame(height: alertsHeight)
-                    SeparatorView(chatSettings: chatSettings,
-                                  activityFeed: chatActivityFeed,
-                                  width: width,
-                                  height: splitHeight,
-                                  activityFeedHeight: alertsHeight,
-                                  draggedActivityFeedHeight: $draggedAlertsHeight)
-                        .zIndex(1)
+                    // Pool Streamer: no chat activity feed, so no divider line for it.
+                    if !model.isPoolStreamerSimple() {
+                        SeparatorView(chatSettings: chatSettings,
+                                      activityFeed: chatActivityFeed,
+                                      width: width,
+                                      height: splitHeight,
+                                      activityFeedHeight: alertsHeight,
+                                      draggedActivityFeedHeight: $draggedAlertsHeight)
+                            .zIndex(1)
+                    }
                     MessagesView(model: model,
                                  chatSettings: chatSettings,
                                  chat: chat,

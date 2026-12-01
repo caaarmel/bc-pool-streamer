@@ -26,7 +26,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 5. A full test stream before the ACS playoffs (Dec 5-6).
 
 ## Waiting on Carmel
-- Portrait works on the iPad (Carmel's screenshot, 2026-12-01): the Portrait button gives a real vertical stream and the bracket's tall scoreboard (caaarmel/bc-bracket#32, merged and live) lines up over the camera. It can't be switched while live or recording. Still open: a thin white line with an arrow across the screen that isn't identified yet, and tall layouts for the other scoreboards (CenTex, UPL, Quick Courier; Rack Em App's is theirs).
+- Portrait works on the iPad (Carmel's screenshot, 2026-12-01): the Portrait button gives a real vertical stream and the bracket's tall scoreboard (caaarmel/bc-bracket#32, merged and live) lines up over the camera. It can't be switched while live or recording. The thin white line with an arrow across the screen was Moblin's chat divider; it is hidden now. The tall scoreboard was in the way of the table (Carmel); a smaller one near the top is in caaarmel/bc-bracket#33, not merged. Still open: tall layouts for the other scoreboards (CenTex, UPL, Quick Courier; Rack Em App's is theirs).
 - The Scoreboard screen still lists Carmel's own sources by name (CenTex, UPL, Quick Courier). For a players' app it should be organised by where the match lives (a Billiards Collective bracket, DigitalPool, Rack Em App, any link). Which of her own stay on the list is her call.
 - The app's real name.
 - A look at the cut-down app: what is still too much, what is missing.
