@@ -36,17 +36,35 @@ final class ShareViewController: UIViewController {
                 finish(message: "That doesn't look like a link.")
                 return
             }
+            // Leave the link where the app will find it when it next comes to the front,
+            // then try to bring the app forward.
+            let saved = saveForApp(link)
             var components = URLComponents()
             components.scheme = "poolstreamer"
             components.host = "share"
-            components.queryItems = [URLQueryItem(name: "link", value: link)]
+            if !saved {
+                components.queryItems = [URLQueryItem(name: "link", value: link)]
+            }
             if let url = components.url, openApp(url) {
                 extensionContext?.completeRequest(returningItems: nil)
+            } else if saved {
+                finish(message: "Saved. Open Pool Streamer to use it.")
             } else {
                 UIPasteboard.general.string = link
                 finish(message: "Copied. Open Pool Streamer, tap Score and paste it.")
             }
         }
+    }
+
+    private func saveForApp(_ link: String) -> Bool {
+        guard let group = Bundle.main.object(forInfoDictionaryKey: "PoolStreamerAppGroup") as? String,
+              let defaults = UserDefaults(suiteName: group)
+        else {
+            return false
+        }
+        defaults.set(link, forKey: "sharedLink")
+        defaults.set(Date().timeIntervalSince1970, forKey: "sharedLinkAt")
+        return defaults.string(forKey: "sharedLink") == link
     }
 
     private func finish(message: String) {

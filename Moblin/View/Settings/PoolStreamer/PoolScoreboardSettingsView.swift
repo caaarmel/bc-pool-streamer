@@ -346,10 +346,29 @@ final class PoolSharedLink: ObservableObject {
             let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             if url.host == "share", let value = items.first(where: { $0.name == "link" })?.value, !value.isEmpty {
                 link = value
+            } else {
+                takeSaved()
             }
             return true
         }
         return false
+    }
+
+    // The share sheet leaves the link in storage the app and its share piece both
+    // reach. Take it once, and only while it is fresh.
+    func takeSaved() {
+        guard let group = Bundle.main.object(forInfoDictionaryKey: "PoolStreamerAppGroup") as? String,
+              let defaults = UserDefaults(suiteName: group),
+              let saved = defaults.string(forKey: "sharedLink"), !saved.isEmpty
+        else {
+            return
+        }
+        let age = Date().timeIntervalSince1970 - defaults.double(forKey: "sharedLinkAt")
+        defaults.removeObject(forKey: "sharedLink")
+        defaults.removeObject(forKey: "sharedLinkAt")
+        if age < 600 {
+            link = saved
+        }
     }
 }
 
@@ -401,9 +420,13 @@ struct PoolScoreboardButton: View {
             }
         }
         .onAppear {
+            sharedLink.takeSaved()
             if sharedLink.link != nil {
                 presenting = true
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            sharedLink.takeSaved()
         }
     }
 }
