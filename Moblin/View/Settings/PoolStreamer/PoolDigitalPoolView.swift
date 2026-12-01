@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Pool Streamer: a DigitalPool tournament as a scoreboard source, the same way a
+// Pool Streamer: a DigitalPool or CueScore tournament as a scoreboard source, the same way a
 // Billiards Collective bracket works: pick the tournament (or paste its link, or
 // the match link a player is texted), then follow a player, a match or a table.
 // The scoreboard itself is drawn by our own follow page from DigitalPool's scores.
