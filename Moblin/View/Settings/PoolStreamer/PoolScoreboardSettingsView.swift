@@ -130,7 +130,10 @@ func makePoolScoreboardUrl(source: PoolScoreboardSource,
         }
         return query.isEmpty ? base : "\(base)?\(query.joined(separator: "&"))"
     case .digitalPool:
-        return makePoolFollowUrl(event: digitalPoolEvent, follow: digitalPoolFollow)
+        guard let url = makePoolFollowUrl(event: digitalPoolEvent, follow: digitalPoolFollow) else {
+            return nil
+        }
+        return portraitPlace.isEmpty ? url : "\(url)&\(portraitPlace)"
     case .centex:
         return table == 1
             ? "https://overlay.centexpooltour.com/"
@@ -235,6 +238,10 @@ private enum PoolBracketEventsState {
     case failed
 }
 
+// The scoreboards that understand the placement choices: our bracket's and our
+// follow page for DigitalPool.
+private let poolScoreboardPlacementHosts = ["tournaments.billiardscollective.com", "stream.billiardscollective.com"]
+
 // Where the scoreboard sits on a portrait stream. Fixed choices, so they can go
 // straight into a link and a script.
 struct PoolScoreboardPlacement: Equatable {
@@ -256,7 +263,8 @@ extension Model {
         guard placement.isValid(),
               let widget = poolScoreboardWidget(),
               var components = URLComponents(string: widget.browser.url),
-              components.host == URL(string: poolBracketBaseUrl)?.host
+              let host = components.host,
+              poolScoreboardPlacementHosts.contains(host)
         else {
             return
         }
@@ -313,7 +321,7 @@ struct PoolScoreboardPlacementView: View {
                 Text("Large").tag("l")
             }
             .pickerStyle(.segmented)
-            Text("For a portrait stream with a Billiards Collective bracket scoreboard.")
+            Text("For a portrait stream.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -583,7 +591,7 @@ struct PoolScoreboardSettingsView: View {
                     Text("On the stream now: \(onStreamUrl)")
                 }
             }
-            if source == .bcBracket {
+            if source == .bcBracket || source == .digitalPool {
                 Section {
                     PoolScoreboardPlacementView(model: model)
                 } footer: {
