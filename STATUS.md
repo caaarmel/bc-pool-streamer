@@ -38,6 +38,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
 
 ## Decisions
+- 2026-12-01: Add a second scorekeeper beside DigitalPool, in the same formats (Carmel). Her example, the Pro Billiard Series, is scored on CueScore (cuescore.com), which has a public data address. It is being added as a source in `bc-broadcast` by the session that built the follow page; this app then needs little more than a new label, since it already talks to the follow page and not to DigitalPool itself.
 - 2026-12-01: The DigitalPool portrait scoreboard works on the iPad (Carmel). The layout choices only show on a portrait stream, since a wide stream's bar isn't adjustable, and there is no "Middle" for up or down: the dead centre of the picture is never the place for a scoreboard (Carmel).
 - 2026-12-01: For the rest of this working session, pull requests are merged as soon as they are ready, without asking first, unless Carmel says otherwise (Carmel). It does not carry over to later sessions.
 - 2026-12-01: The DigitalPool scoreboard needs a portrait layout too (Carmel). It is to match the bracket's: tall by itself, small, with the same placement choices.
