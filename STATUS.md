@@ -14,7 +14,7 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 ## In progress
 - On branch `claude/name-and-icon` (2026-12-01), in a pull request:
   - Our name ("Pool Streamer", a working name) and an icon made from the Billiards Collective mark with a red live dot.
-  - The extras hidden. Settings shows only Streams, Scenes, Camera, DJI devices, GoPro and Recordings. The quick buttons are down to Mute, Lock screen, Portrait and Reload browser widgets on the first page, with Mic, Record, DJI devices and GoPro on the second. The Moblin store button is gone from the main screen.
+  - The extras hidden. Settings shows only Streams, Scenes, Camera, DJI devices, GoPro and Recordings. The quick buttons are Mute, Lock screen, Portrait, Reload browser widgets, Snapshot and Instant replay on the first page, with Mic, Record, Bitrate, Grid, DJI devices and GoPro on the second. The Moblin store button is gone from the main screen.
   - A **Scoreboard** screen at the top of Settings: pick the Billiards Collective bracket (it lists the events that are on, from tournaments.billiardscollective.com; you tap one, then tap a team to follow, or a table, or the event's stream tables), CenTex, UPL, Quick Courier (Trinity), a Rack Em App table, or paste any other link, then "Put it on the stream". It keeps one web page overlay at 1920x1080 and adds it to every scene, so nobody opens Scenes or Widgets.
   - "Show all settings" at the bottom of Settings brings everything back. Nothing was deleted.
 
@@ -35,6 +35,9 @@ Our own copy of Moblin, the free streaming app for iPhone and iPad, cut down to 
 - Player branding: what a player would put on their own stream (name, photo, logo, sponsors), and whether it comes from their profile in our bracket or is typed into the app.
 
 ## Decisions
+- 2026-12-01: Bring back Bitrate, Instant replay, Snapshot and Grid (Carmel). Which page each sits on is Claude's call.
+- 2026-12-01: The Scoreboard button is the heart of the app and its icon was not obvious (Carmel). It is now filled in teal with "Score" under it (Claude's call on the look).
+- 2026-12-01: Carmel asked whether ready-made scenes like Back, Front and PiP make sense for players who aren't technical. Claude's view: yes, three with plain names and no scene editing. Not built, not decided.
 - 2026-12-01: Reload browser widgets belongs on the first page of buttons (Carmel).
 - 2026-12-01: Placement buried in Settings is not usable, least of all in portrait; it belongs on the camera screen (Carmel).
 - 2026-12-01: Top middle is not a standard place for the scoreboard, and the right place depends on where the table is in the shot, so the streamer must be able to move it (Carmel). Three pickers with fixed choices, starting at top left, are Claude's call.

@@ -8,8 +8,12 @@ private let poolStreamerQuickButtonPages: [SettingsQuickButtonType: Int] = [
     .lockScreen: 1,
     .portrait: 1,
     .reloadBrowserWidgets: 1,
+    .snapshot: 1,
+    .instantReplay: 1,
     .mic: 2,
     .record: 2,
+    .bitrate: 2,
+    .grid: 2,
     .djiDevices: 2,
     .goPro: 2,
 ]

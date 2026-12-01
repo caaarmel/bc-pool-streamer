@@ -327,14 +327,19 @@ struct PoolScoreboardButton: View {
         Button {
             presenting.toggle()
         } label: {
-            Image(systemName: "rectangle.inset.topleft.filled")
-                .frame(width: controlBarButtonSize, height: controlBarButtonSize)
-                .overlay(
-                    Circle()
-                        .stroke(.secondary)
-                )
-                .foregroundStyle(.white)
-                .contentShape(Circle())
+            // The heart of the app, so it does not look like the other round buttons:
+            // filled in Billiards Collective teal, with its name under it.
+            VStack(spacing: 1) {
+                Image(systemName: "123.rectangle.fill")
+                    .font(.system(size: 17, weight: .semibold))
+                    .frame(width: controlBarButtonSize, height: controlBarButtonSize)
+                    .background(Circle().fill(Color(red: 0, green: 0.655, blue: 0.71)))
+                    .foregroundStyle(.white)
+                Text("Score")
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(.white)
+            }
+            .contentShape(Rectangle())
         }
         .popover(isPresented: $presenting) {
             PoolScoreboardPlacementView(model: model)
