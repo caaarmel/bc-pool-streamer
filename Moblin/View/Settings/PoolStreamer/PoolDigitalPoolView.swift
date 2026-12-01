@@ -141,9 +141,19 @@ func poolFollowResolveLink(_ link: String) async -> PoolFollowLinkResult {
     return .found(event: event, follow: "")
 }
 
-struct PoolDigitalPoolSections: View {
-    @AppStorage("poolScoreboardDpEvent") private var event: String = ""
-    @AppStorage("poolScoreboardDpFollow") private var follow: String = ""
+// One scorekeeper's tournaments. DigitalPool and CueScore are different
+// organisations, so each is its own choice with its own list and its own pick.
+struct PoolFollowSections: View {
+    // "digitalpool" or "cuescore": the start of the event references it shows
+    let scorekeeper: String
+    @AppStorage private var event: String
+    @AppStorage private var follow: String
+
+    init(scorekeeper: String, eventKey: String, followKey: String) {
+        self.scorekeeper = scorekeeper
+        _event = AppStorage(wrappedValue: "", eventKey)
+        _follow = AppStorage(wrappedValue: "", followKey)
+    }
     @State private var nameFilter: String = ""
     @State private var events: [PoolFollowEvent] = []
     @State private var details: PoolFollowDetails?
@@ -152,7 +162,7 @@ struct PoolDigitalPoolSections: View {
     private func loadEvents() {
         Task { @MainActor in
             let list: PoolFollowEvents? = await poolFollowGet("/api/follow/events")
-            events = list?.events ?? []
+            events = (list?.events ?? []).filter { $0.event.hasPrefix("\(scorekeeper):") }
         }
     }
 

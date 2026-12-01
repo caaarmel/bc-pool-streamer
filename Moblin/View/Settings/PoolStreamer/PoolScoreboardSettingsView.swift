@@ -10,6 +10,7 @@ enum PoolScoreboardSource: String, CaseIterable {
     case none = "No scoreboard"
     case bcBracket = "Billiards Collective bracket"
     case digitalPool = "DigitalPool tournament"
+    case cueScore = "CueScore tournament"
     case centex = "CenTex Pool Tour"
     case upl = "UPL San Antonio"
     case trinity = "Quick Courier (Trinity)"
@@ -129,7 +130,7 @@ func makePoolScoreboardUrl(source: PoolScoreboardSource,
             query.append(portraitPlace)
         }
         return query.isEmpty ? base : "\(base)?\(query.joined(separator: "&"))"
-    case .digitalPool:
+    case .digitalPool, .cueScore:
         guard let url = makePoolFollowUrl(event: digitalPoolEvent, follow: digitalPoolFollow) else {
             return nil
         }
@@ -418,6 +419,8 @@ struct PoolScoreboardSettingsView: View {
     @AppStorage("poolScoreboardPortraitSize") private var portraitSize: String = "m"
     @AppStorage("poolScoreboardDpEvent") private var digitalPoolEvent: String = ""
     @AppStorage("poolScoreboardDpFollow") private var digitalPoolFollow: String = ""
+    @AppStorage("poolScoreboardCsEvent") private var cueScoreEvent: String = ""
+    @AppStorage("poolScoreboardCsFollow") private var cueScoreFollow: String = ""
     @AppStorage("poolScoreboardTrinityTable") private var trinityTable: String = ""
     @AppStorage("poolScoreboardRackEmCode") private var rackEmCode: String = ""
     @AppStorage("poolScoreboardLink") private var link: String = ""
@@ -470,9 +473,15 @@ struct PoolScoreboardSettingsView: View {
             sharedLooking = false
             switch result {
             case let .found(event, follow):
-                source = .digitalPool
-                digitalPoolFollow = follow
-                digitalPoolEvent = event
+                if event.hasPrefix("cuescore:") {
+                    source = .cueScore
+                    cueScoreFollow = follow
+                    cueScoreEvent = event
+                } else {
+                    source = .digitalPool
+                    digitalPoolFollow = follow
+                    digitalPoolEvent = event
+                }
                 sharedMessage = follow.isEmpty
                     ? String(localized: "Found the tournament. Pick yourself below.")
                     : String(localized: "Found the match. Pick yourself below, or keep the match.")
@@ -537,8 +546,8 @@ struct PoolScoreboardSettingsView: View {
                               bracketSlug: bracketSlug,
                               bracketFollow: bracketFollow,
                               portraitPlace: "at=\(portraitAt)&side=\(portraitSide)&size=\(portraitSize)",
-                              digitalPoolEvent: digitalPoolEvent,
-                              digitalPoolFollow: digitalPoolFollow,
+                              digitalPoolEvent: source == .cueScore ? cueScoreEvent : digitalPoolEvent,
+                              digitalPoolFollow: source == .cueScore ? cueScoreFollow : digitalPoolFollow,
                               trinityTable: trinityTable,
                               rackEmCode: rackEmCode,
                               link: link)
@@ -573,7 +582,7 @@ struct PoolScoreboardSettingsView: View {
             Section {
                 Picker("Scoreboard", selection: $source) {
                     ForEach(PoolScoreboardSource.allCases, id: \.self) {
-                        Text($0 == .digitalPool ? String("DigitalPool or CueScore tournament") : $0.rawValue)
+                        Text($0.rawValue)
                     }
                 }
                 .pickerStyle(.inline)
@@ -655,7 +664,13 @@ struct PoolScoreboardSettingsView: View {
                     }
                 }
             case .digitalPool:
-                PoolDigitalPoolSections()
+                PoolFollowSections(scorekeeper: "digitalpool",
+                                   eventKey: "poolScoreboardDpEvent",
+                                   followKey: "poolScoreboardDpFollow")
+            case .cueScore:
+                PoolFollowSections(scorekeeper: "cuescore",
+                                   eventKey: "poolScoreboardCsEvent",
+                                   followKey: "poolScoreboardCsFollow")
             case .centex, .upl:
                 Section {
                     Picker("Table", selection: $table) {
@@ -713,7 +728,7 @@ struct PoolScoreboardSettingsView: View {
             }
             // Only a portrait stream has room to move the scoreboard; a wide one keeps
             // its bar along the bottom.
-            if model.stream.portrait, source == .bcBracket || source == .digitalPool {
+            if model.stream.portrait, [.bcBracket, .digitalPool, .cueScore].contains(source) {
                 Section {
                     PoolScoreboardPlacementView(model: model)
                 } footer: {
