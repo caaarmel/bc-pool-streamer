@@ -31,6 +31,7 @@
 		03A7A6A130D00000000000A1 /* Ayagami in Frameworks */ = {isa = PBXBuildFile; productRef = 03A7A6A130D00000000000A2 /* Ayagami */; };
 		03A974282AC137A000610E21 /* Collections in Frameworks */ = {isa = PBXBuildFile; productRef = 03A974272AC137A000610E21 /* Collections */; };
 		03AA0007000000000000AA02 /* MoblinLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 03AA0006000000000000AA02 /* MoblinLiveActivity.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		03CC0007000000000000CC07 /* PoolStreamerShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 03CC0006000000000000CC07 /* PoolStreamerShare.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		03AC6B952D17786700832A7E /* TrueTime in Frameworks */ = {isa = PBXBuildFile; productRef = 03AC6B942D17786700832A7E /* TrueTime */; };
 		03B279832D45EB9C007DEDB2 /* SwiftCube in Frameworks */ = {isa = PBXBuildFile; productRef = 03B279822D45EB9C007DEDB2 /* SwiftCube */; };
 		03B7DAB52BA640C100CEFC1B /* XMLCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 03B7DAB42BA640C100CEFC1B /* XMLCoder */; };
@@ -66,6 +67,13 @@
 			remoteGlobalIDString = 03AA0002000000000000AA02;
 			remoteInfo = MoblinLiveActivity;
 		};
+		03CC0008000000000000CC07 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 035E9E2B2A9A02D6009D4F5A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 03CC0002000000000000CC07;
+			remoteInfo = PoolStreamerShare;
+		};
 		03BB0007000000000000BB00 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 035E9E2B2A9A02D6009D4F5A /* Project object */;
@@ -98,6 +106,7 @@
 			files = (
 				0312E4372C00F24E00C6F878 /* Moblin Screen Recording.appex in Embed Foundation Extensions */,
 				03AA0007000000000000AA02 /* MoblinLiveActivity.appex in Embed Foundation Extensions */,
+				03CC0007000000000000CC07 /* PoolStreamerShare.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -145,6 +154,7 @@
 		0376F6F82B9511030056B3D2 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		0376F6FA2B9511030056B3D2 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		03AA0006000000000000AA02 /* MoblinLiveActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MoblinLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		03CC0006000000000000CC07 /* PoolStreamerShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PoolStreamerShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		03BB0005000000000000BB00 /* MoblinMac.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MoblinMac.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		03E649432E634D2800728501 /* MoblinTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MoblinTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		03E64A002E634D2800728502 /* Moblin.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Moblin.xctestplan; sourceTree = "<group>"; };
@@ -163,6 +173,7 @@
 				MoblinTests.xcconfig,
 				MoblinWatch.xcconfig,
 				MoblinWidget.xcconfig,
+				PoolStreamerShare.xcconfig,
 				User.xcconfig,
 			);
 			target = 035E9E322A9A02D6009D4F5A /* Moblin */;
@@ -178,6 +189,7 @@
 				MoblinTests.xcconfig,
 				MoblinWatch.xcconfig,
 				MoblinWidget.xcconfig,
+				PoolStreamerShare.xcconfig,
 				User.xcconfig,
 			);
 			target = 03ECDF452B8E4E5E00BD920E /* MoblinWatch */;
@@ -193,6 +205,7 @@
 				MoblinTests.xcconfig,
 				MoblinWatch.xcconfig,
 				MoblinWidget.xcconfig,
+				PoolStreamerShare.xcconfig,
 				User.xcconfig,
 			);
 			target = 0312E42D2C00F24E00C6F878 /* Moblin Screen Recording */;
@@ -280,6 +293,13 @@
 			);
 			target = 03AA0002000000000000AA02 /* MoblinLiveActivity */;
 		};
+		03CC000B000000000000CC07 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 03CC0002000000000000CC07 /* PoolStreamerShare */;
+		};
 		03BB000A000000000000BB00 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -305,6 +325,7 @@
 		037D9EFC2E38AC2300C0AF9A /* Moblin Widget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (037D9F022E38AC2300C0AF9A /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Moblin Widget"; sourceTree = "<group>"; };
 		037D9F0C2E38AC2600C0AF9A /* Moblin Screen Recording */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (037D9F162E38AC2700C0AF9A /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 037D9F172E38AC2700C0AF9A /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Moblin Screen Recording"; sourceTree = "<group>"; };
 		03AA000A000000000000AA02 /* Moblin Live Activity */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (03A0001F2E00000000000001 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 03AA000B000000000000AA02 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Moblin Live Activity"; sourceTree = "<group>"; };
+		03CC000A000000000000CC07 /* Pool Streamer Share */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (03CC000B000000000000CC07 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Pool Streamer Share"; sourceTree = "<group>"; };
 		03BB0009000000000000BB00 /* Moblin Mac */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (03BB000A000000000000BB00 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = "Moblin Mac"; sourceTree = "<group>"; };
 		03E649442E634D2800728501 /* MoblinTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = MoblinTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -366,6 +387,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		03CC0004000000000000CC07 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		03BB0003000000000000BB00 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -411,6 +439,7 @@
 				037D9EE42E38AC2000C0AF9A /* Moblin Watch */,
 				037D9EFC2E38AC2300C0AF9A /* Moblin Widget */,
 				03AA000A000000000000AA02 /* Moblin Live Activity */,
+				03CC000A000000000000CC07 /* Pool Streamer Share */,
 				03BB0009000000000000BB00 /* Moblin Mac */,
 				037D9F0C2E38AC2600C0AF9A /* Moblin Screen Recording */,
 				03E649442E634D2800728501 /* MoblinTests */,
@@ -429,6 +458,7 @@
 				0312E42E2C00F24E00C6F878 /* Moblin Screen Recording.appex */,
 				03E649432E634D2800728501 /* MoblinTests.xctest */,
 				03AA0006000000000000AA02 /* MoblinLiveActivity.appex */,
+				03CC0006000000000000CC07 /* PoolStreamerShare.appex */,
 				03BB0005000000000000BB00 /* MoblinMac.bundle */,
 			);
 			name = Products;
@@ -476,6 +506,7 @@
 				03ECDF522B8E4E6000BD920E /* PBXTargetDependency */,
 				0312E4362C00F24E00C6F878 /* PBXTargetDependency */,
 				03AA0009000000000000AA02 /* PBXTargetDependency */,
+				03CC0009000000000000CC07 /* PBXTargetDependency */,
 				03BB0008000000000000BB00 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
@@ -554,6 +585,26 @@
 			name = MoblinLiveActivity;
 			productName = "Moblin Live Activity";
 			productReference = 03AA0006000000000000AA02 /* MoblinLiveActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		03CC0002000000000000CC07 /* PoolStreamerShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03CC000F000000000000CC07 /* Build configuration list for PBXNativeTarget "PoolStreamerShare" */;
+			buildPhases = (
+				03CC0003000000000000CC07 /* Sources */,
+				03CC0004000000000000CC07 /* Frameworks */,
+				03CC0005000000000000CC07 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				03CC000A000000000000CC07 /* Pool Streamer Share */,
+			);
+			name = PoolStreamerShare;
+			productName = "Pool Streamer Share";
+			productReference = 03CC0006000000000000CC07 /* PoolStreamerShare.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 		03BB0001000000000000BB00 /* MoblinMac */ = {
@@ -649,6 +700,9 @@
 					03AA0002000000000000AA02 = {
 						CreatedOnToolsVersion = 16.4;
 					};
+					03CC0002000000000000CC07 = {
+						CreatedOnToolsVersion = 26.0;
+					};
 					03BB0001000000000000BB00 = {
 						CreatedOnToolsVersion = 26.0;
 					};
@@ -726,6 +780,7 @@
 				03ECDF452B8E4E5E00BD920E /* MoblinWatch */,
 				0376F6F62B9511030056B3D2 /* MoblinWidget */,
 				03AA0002000000000000AA02 /* MoblinLiveActivity */,
+				03CC0002000000000000CC07 /* PoolStreamerShare */,
 				0312E42D2C00F24E00C6F878 /* Moblin Screen Recording */,
 				03E649422E634D2800728501 /* MoblinTests */,
 				03BB0001000000000000BB00 /* MoblinMac */,
@@ -756,6 +811,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		03AA0005000000000000AA02 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03CC0005000000000000CC07 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -814,6 +876,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		03CC0003000000000000CC07 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		03BB0002000000000000BB00 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -854,6 +923,12 @@
 			platformFilter = ios;
 			target = 03AA0002000000000000AA02 /* MoblinLiveActivity */;
 			targetProxy = 03AA0008000000000000AA02 /* PBXContainerItemProxy */;
+		};
+		03CC0009000000000000CC07 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = 03CC0002000000000000CC07 /* PoolStreamerShare */;
+			targetProxy = 03CC0008000000000000CC07 /* PBXContainerItemProxy */;
 		};
 		03BB0008000000000000BB00 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1319,6 +1394,37 @@
 			};
 			name = Debug;
 		};
+		03CC000D000000000000CC07 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 030AC5AF2F4988A000496F6F /* Config */;
+			baseConfigurationReferenceRelativePath = PoolStreamerShare.xcconfig;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Pool Streamer Share/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pool Streamer";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		03AA000E000000000000AA02 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = 030AC5AF2F4988A000496F6F /* Config */;
@@ -1346,6 +1452,36 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		03CC000E000000000000CC07 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 030AC5AF2F4988A000496F6F /* Config */;
+			baseConfigurationReferenceRelativePath = PoolStreamerShare.xcconfig;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Pool Streamer Share/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Pool Streamer";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -1559,6 +1695,15 @@
 			buildConfigurations = (
 				03AA000D000000000000AA02 /* Debug */,
 				03AA000E000000000000AA02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03CC000F000000000000CC07 /* Build configuration list for PBXNativeTarget "PoolStreamerShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03CC000D000000000000CC07 /* Debug */,
+				03CC000E000000000000CC07 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -56,7 +56,9 @@ class SceneDelegate: NSObject, UIWindowSceneDelegate {
         guard let model = MoblinApp.globalModel else {
             return
         }
-        model.handleSettingsUrls(urls: connectionOptions.urlContexts)
+        if !PoolSharedLink.shared.take(from: connectionOptions.urlContexts.map(\.url)) {
+            model.handleSettingsUrls(urls: connectionOptions.urlContexts)
+        }
         guard let windowScene = (scene as? UIWindowScene) else {
             return
         }
@@ -83,6 +85,10 @@ class SceneDelegate: NSObject, UIWindowSceneDelegate {
     }
 
     func scene(_: UIScene, openURLContexts urlContexts: Set<UIOpenURLContext>) {
+        // Pool Streamer: a link shared to the app from the share sheet
+        if PoolSharedLink.shared.take(from: urlContexts.map(\.url)) {
+            return
+        }
         MoblinApp.globalModel?.handleSettingsUrls(urls: urlContexts)
     }
 }
