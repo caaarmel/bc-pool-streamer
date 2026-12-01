@@ -1114,13 +1114,11 @@ final class Model: NSObject, ObservableObject {
     }
 
     private func enabledQuickButtons(page: Int) -> [SettingsQuickButton] {
-        // Pool Streamer: the few buttons left all sit on the first page.
+        // Pool Streamer: the few buttons left sit on its own two pages.
         if isPoolStreamerSimple() {
-            guard page == 1 else {
-                return []
-            }
             return database.quickButtons.filter { button in
-                button.enabled && isQuickButtonAllowed(type: button.type)
+                button.enabled && poolStreamerQuickButtonPage(type: button.type) == page
+                    && isQuickButtonAllowed(type: button.type)
             }
         }
         return database.quickButtons.filter { button in

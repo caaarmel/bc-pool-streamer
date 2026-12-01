@@ -81,6 +81,13 @@ private struct SettingsContentView: View {
     var body: some View {
         Section {
             NavigationLink {
+                PoolScoreboardSettingsView(model: model)
+            } label: {
+                Label("Scoreboard", systemImage: "rectangle.bottomthird.inset.filled")
+            }
+        }
+        Section {
+            NavigationLink {
                 StreamsSettingsView(createStreamWizard: model.createStreamWizard, database: database)
             } label: {
                 Label("Streams", systemImage: "dot.radiowaves.left.and.right")

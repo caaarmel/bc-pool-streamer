@@ -2,15 +2,16 @@ import AVFoundation
 import Foundation
 
 // Pool Streamer: the only quick buttons shown unless "Show all settings" is on.
-private let poolStreamerQuickButtons: Set<SettingsQuickButtonType> = [
-    .mute,
-    .mic,
-    .record,
-    .lockScreen,
-    .portrait,
-    .reloadBrowserWidgets,
-    .djiDevices,
-    .goPro,
+// The first page holds what is used during a match, the second page the rest.
+private let poolStreamerQuickButtonPages: [SettingsQuickButtonType: Int] = [
+    .mute: 1,
+    .lockScreen: 1,
+    .portrait: 1,
+    .mic: 2,
+    .record: 2,
+    .reloadBrowserWidgets: 2,
+    .djiDevices: 2,
+    .goPro: 2,
 ]
 
 extension Model {
@@ -18,12 +19,16 @@ extension Model {
         !database.showAllSettings
     }
 
+    func poolStreamerQuickButtonPage(type: SettingsQuickButtonType) -> Int? {
+        poolStreamerQuickButtonPages[type]
+    }
+
     func isChatPhone() -> Bool {
         database.appMode == .chatPhone
     }
 
     func isQuickButtonAllowed(type: SettingsQuickButtonType) -> Bool {
-        if isPoolStreamerSimple(), !poolStreamerQuickButtons.contains(type) {
+        if isPoolStreamerSimple(), poolStreamerQuickButtonPages[type] == nil {
             return false
         }
         guard isChatPhone() else {
